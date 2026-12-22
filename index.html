@@ -1461,6 +1461,136 @@
       opacity: 1;
     }
 
+    /* Product Detail macOS-style Floating Docks (Desktop Vertical Pill + Compact Mobile Top Bar) */
+    #modalDesktopDock {
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 65;
+      padding: 10px 7px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 247, 244, 0.82) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(13, 38, 26, 0.12);
+      box-shadow: 0 20px 46px -14px rgba(7, 22, 15, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .mdock-divider {
+      width: 24px;
+      height: 1px;
+      margin: 4px auto;
+      background: linear-gradient(90deg, transparent, rgba(169, 132, 48, 0.55), transparent);
+      flex-shrink: 0;
+    }
+    .mdock-v-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(13, 38, 26, 0.1);
+      box-shadow: 0 4px 10px -4px rgba(7, 22, 15, 0.18);
+      transform-origin: left center;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease,
+                  background 0.2s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+    .mdock-v-btn.is-active {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fef9ea 100%);
+      border-color: #c8a045;
+      box-shadow: 0 0 0 2px rgba(200, 160, 69, 0.35), 0 8px 18px -6px rgba(13, 38, 26, 0.32);
+    }
+    .mdock-v-btn.is-active::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 50%;
+      width: 4px;
+      height: 14px;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #0d261a 0%, #1b4d33 100%);
+    }
+    .mdock-tooltip {
+      position: absolute;
+      left: calc(100% + 14px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-6px);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: #0d261a;
+      color: #ffffff;
+      border: 1px solid rgba(235, 210, 150, 0.45);
+      box-shadow: 0 10px 24px -8px rgba(7, 22, 15, 0.48);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 70;
+    }
+    .mdock-tooltip .mdock-tip-pack {
+      color: #ebd296;
+      font-weight: 600;
+      font-size: 10px;
+      margin-left: 5px;
+    }
+    .mdock-v-btn:hover .mdock-tooltip,
+    .mdock-v-btn:focus-visible .mdock-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+    .mdock-m-strip {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+    .mdock-m-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .mdock-m-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid rgba(13, 38, 26, 0.12);
+      box-shadow: 0 2px 6px -2px rgba(7, 22, 15, 0.12);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease,
+                  background 0.2s ease;
+    }
+    .mdock-m-btn.is-active {
+      transform: scale(1.12);
+      background: linear-gradient(135deg, #ecfdf5 0%, #fef9ea 100%);
+      border-color: #c8a045;
+      box-shadow: 0 0 0 2px rgba(200, 160, 69, 0.32), 0 6px 14px -4px rgba(13, 38, 26, 0.28);
+    }
+    .mdock-m-btn:active {
+      transform: scale(1.18);
+    }
+    .mdock-m-divider {
+      width: 1px;
+      height: 22px;
+      margin: 0 2px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, transparent, rgba(169, 132, 48, 0.55), transparent);
+    }
+
   </style>
 </head>
 <body class="antialiased pb-24 lg:pb-0 selection:bg-champagne-300 selection:text-forest-950">
@@ -3328,10 +3458,10 @@
   <!-- 3D SPOTLIGHT SPECIFICATION MODAL -->
   <!-- DEDICATED FULL-PAGE PRODUCT DETAIL VIEW -->
   <div id="productModal" class="hidden fixed inset-0 z-[60] bg-alabaster text-forest-950 overflow-y-auto">
-    <!-- Sticky Top Back Bar (Light Theme) -->
+    <!-- Sticky Top Back Bar + Compact Mobile macOS Product Dock -->
     <div class="sticky top-0 z-20 bg-white/92 backdrop-blur-xl border-b border-stone-200/80 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <button id="closeModalBackBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200/80 text-forest-950 text-xs font-bold uppercase tracking-wider transition-all">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+        <button id="closeModalBackBtn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200/80 text-forest-950 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
           <i data-lucide="arrow-left" class="w-4 h-4 text-forest-700"></i>
           <span>Back to All Solutions</span>
         </button>
@@ -3340,10 +3470,17 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
+      <!-- Compact Mobile Horizontal Mac-style Product Dock (hidden on laptop) -->
+      <div id="modalMobileDockWrap" class="lg:hidden border-t border-stone-200/60 bg-white/80 px-2.5 py-1.5">
+        <div id="modalMobileDock" class="mdock-m-strip flex items-center justify-start sm:justify-center gap-2 overflow-x-auto px-1 py-1" role="navigation" aria-label="Switch product"></div>
+      </div>
     </div>
 
+    <!-- Laptop Vertical Floating Mac-style Product Dock (follows scroll inside modal) -->
+    <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-1.5" aria-label="Quick product switcher"></nav>
+
     <!-- Main Full-Page Product Showcase (Light Theme) -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-12">
+    <div id="modalContentWrap" class="max-w-6xl mx-auto px-4 sm:px-6 lg:pl-24 lg:pr-8 py-6 sm:py-10 lg:py-14 space-y-10 sm:space-y-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Studio Pedestal + Interactive Photo Switcher -->
         <div class="lg:col-span-5 space-y-3.5">
@@ -3444,12 +3581,6 @@
           <span class="text-xs text-stone-500">Click any visual card to view full size</span>
         </div>
         <div id="modalGalleryCards" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-      </div>
-
-      <!-- Sibling Products Switcher Strip -->
-      <div class="pt-8 border-t border-stone-200">
-        <div id="modalSiblingsHeading" class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-4">Other Products in This Family</div>
-        <div id="modalSiblingsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
       </div>
     </div>
   </div>
@@ -5112,43 +5243,116 @@
       const waLink = document.getElementById('modalWhatsappLink');
       if (waLink) waLink.href = `https://wa.me/919000381005?text=${waMsg}`;
 
-      const familyList = isHomeGrow ? HOME_GROW_PRODUCTS : PRODUCTS;
-      const sibHead = document.getElementById('modalSiblingsHeading');
-      const sibGrid = document.getElementById('modalSiblingsGrid');
-      if (sibHead) sibHead.textContent = isHomeGrow ? 'Explore All 3 Home Grow™ Stages' : 'Explore All 7 Geonex™ Formulations';
-      if (sibGrid) {
-        sibGrid.className = isHomeGrow
-          ? 'grid grid-cols-1 sm:grid-cols-3 gap-3'
-          : 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3';
-        sibGrid.innerHTML = familyList.map(item => {
-          const isCur = item.id === p.id;
-          return `
-            <button type="button" data-switch-product="${item.id}" class="p-3 rounded-2xl border text-left transition-all flex items-center lg:flex-col gap-3.5 lg:gap-2 ${isCur ? 'bg-champagne-50 border-champagne-500 shadow-sm' : 'bg-white border-stone-200 hover:border-forest-700/40 hover:bg-stone-50'}">
-              <div class="w-16 h-14 shrink-0 flex items-center justify-center lg:w-full">
-                <img loading="lazy" decoding="async" src="${item.image}" alt="${item.name}" class="max-h-14 max-w-full w-auto object-contain" />
-              </div>
-              <div class="flex-1 min-w-0 lg:flex-none lg:w-full lg:text-center">
-                <div class="text-xs font-bold text-forest-950 truncate">${item.name.replace('Geonex ', '').replace('Home Grow ', '')}</div>
-                <div class="text-[10px] font-medium text-champagne-600">${item.pack}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
-        sibGrid.querySelectorAll('[data-switch-product]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            openProductModal(btn.dataset.switchProduct);
-            modal.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        });
-      }
-
+      renderModalProductDocks(p.id);
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
       if (window.lucide) lucide.createIcons();
     }
 
+    let modalDockBound = false;
+    function getDockShortName(name) {
+      return name
+        .replace('Geonex ', '')
+        .replace('Home Grow ', 'HG ')
+        .replace('Plant Food ', '')
+        .replace(' (PMB)', '');
+    }
+
+    function renderModalProductDocks(activeId) {
+      const desktopDock = document.getElementById('modalDesktopDock');
+      const mobileDock = document.getElementById('modalMobileDock');
+      const allItems = [
+        ...PRODUCTS.map(item => ({ ...item, group: 'geo' })),
+        { divider: true },
+        ...HOME_GROW_PRODUCTS.map(item => ({ ...item, group: 'hg' })),
+      ];
+
+      if (desktopDock) {
+        desktopDock.innerHTML = allItems.map(item => {
+          if (item.divider) return '<div class="mdock-divider" aria-hidden="true"></div>';
+          const shortName = getDockShortName(item.name);
+          const isCur = item.id === activeId;
+          return `
+            <button type="button" data-dock-product="${item.id}" aria-label="${item.name} (${item.pack})" class="mdock-v-btn ${isCur ? 'is-active' : ''}">
+              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-7 h-7 object-contain pointer-events-none select-none" />
+              <span class="mdock-tooltip">${shortName}<span class="mdock-tip-pack">${item.pack}</span></span>
+            </button>
+          `;
+        }).join('');
+
+        desktopDock.querySelectorAll('[data-dock-product]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openProductModal(btn.dataset.dockProduct);
+            const modal = document.getElementById('productModal');
+            if (modal) modal.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        if (!modalDockBound) {
+          modalDockBound = true;
+          const resetDock = () => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              b.style.transform = '';
+              b.style.zIndex = '';
+            });
+          };
+          desktopDock.addEventListener('mousemove', (e) => {
+            const btns = Array.from(desktopDock.querySelectorAll('.mdock-v-btn'));
+            btns.forEach(b => {
+              const r = b.getBoundingClientRect();
+              const centerY = r.top + r.height / 2;
+              const dist = Math.abs(e.clientY - centerY);
+              const sigma = 68;
+              const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
+              const scale = 1 + boost * 0.62;
+              const shiftX = boost * 9;
+              b.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+              b.style.zIndex = boost > 0.35 ? '20' : '';
+            });
+          });
+          desktopDock.addEventListener('mouseleave', resetDock);
+          desktopDock.addEventListener('blur', resetDock, true);
+        }
+      }
+
+      if (mobileDock) {
+        mobileDock.innerHTML = allItems.map(item => {
+          if (item.divider) return '<div class="mdock-m-divider" aria-hidden="true"></div>';
+          const isCur = item.id === activeId;
+          return `
+            <button type="button" data-dock-product="${item.id}" aria-label="${item.name}" class="mdock-m-btn ${isCur ? 'is-active' : ''}">
+              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-7 h-7 object-contain pointer-events-none select-none" />
+            </button>
+          `;
+        }).join('');
+
+        mobileDock.querySelectorAll('[data-dock-product]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openProductModal(btn.dataset.dockProduct);
+            const modal = document.getElementById('productModal');
+            if (modal) modal.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        const activeBtn = mobileDock.querySelector('.mdock-m-btn.is-active');
+        if (activeBtn) {
+          requestAnimationFrame(() => {
+            const targetScroll = activeBtn.offsetLeft - (mobileDock.clientWidth / 2) + (activeBtn.offsetWidth / 2);
+            mobileDock.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+          });
+        }
+      }
+    }
+
     function closeProductModal() {
+      const desktopDock = document.getElementById('modalDesktopDock');
+      if (desktopDock) {
+        desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+          b.style.transform = '';
+          b.style.zIndex = '';
+        });
+      }
       document.getElementById('productModal').classList.add('hidden');
       document.body.style.overflow = '';
     }
