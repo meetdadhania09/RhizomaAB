@@ -18,8 +18,8 @@ app.use((req, res, next) => {
 app.use(
   '/assets',
   express.static(path.join(__dirname, 'assets'), {
-    maxAge: '365d',
-    immutable: true,
+    maxAge: '1h',
+    etag: true,
   })
 );
 

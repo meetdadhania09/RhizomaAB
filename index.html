@@ -17,11 +17,11 @@
   <meta property="og:description" content="Restoring life beneath the soil with US-patented resilient microbial science (5°C–50°C, pH 4.5–9.0). Geonex™ commercial biofertilizers and Home Grow™ 100% chemical-free urban gardening nutrition." />
   <meta property="og:url" content="https://www.rhizomaab.com/" />
   <meta property="og:locale" content="en_IN" />
-  <meta property="og:image" content="https://www.rhizomaab.com/assets/indian_farmer_hero.webp" />
+  <meta property="og:image" content="https://www.rhizomaab.com/assets/hero_slide1_farmer_right.webp" />
 
   <!-- Twitter / X Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.rhizomaab.com/assets/indian_farmer_hero.webp" />
+  <meta name="twitter:image" content="https://www.rhizomaab.com/assets/hero_slide1_farmer_right.webp" />
   <meta name="twitter:title" content="Rhizoma Advance Biotech - Restoring Life Beneath the Soil" />
   <meta name="twitter:description" content="US-patented agricultural biotechnology and biofertilizer manufacturer in Gujarat, India. Geonex™ Potash Mobilizing Bacteria, Mycorrhiza, Bio NPK &amp; Home Grow™." />
 
@@ -62,8 +62,8 @@
           { "@type": "Person", "name": "Meet Dadhania", "jobTitle": "Co-Founder and Executive Director" }
         ],
         "employee": [
-          { "@type": "Person", "name": "Chaitanya (Deep) Bhuva", "jobTitle": "Chief Business Officer (CBO)" },
-          { "@type": "Person", "name": "Abhishek Bhuva", "jobTitle": "Chief Operating Officer (COO)" }
+          { "@type": "Person", "name": "Abhishek Bhuva", "jobTitle": "Chief Operating Officer (COO)" },
+          { "@type": "Person", "name": "Chaitanya Bhuva", "jobTitle": "Chief Business Officer (CBO)" }
         ],
         "sameAs": [
           "https://youtube.com/@rhizoma_advance_biotech",
@@ -315,22 +315,22 @@
     #siteHeader.header-scrolled #brandCornerLogo {
       transform: translate3d(0, 10px, 0);
       padding: 7px 17px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(226, 242, 236, 0.26) 55%, rgba(255, 255, 255, 0.38) 100%);
-      backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
-      -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
-      border-color: rgba(255, 255, 255, 0.62);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 248, 244, 0.88) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-color: rgba(255, 255, 255, 0.95);
       box-shadow:
-        0 12px 32px -10px rgba(7, 22, 15, 0.34),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.24);
+        0 12px 28px -10px rgba(7, 22, 15, 0.42),
+        0 0 0 1px rgba(200, 160, 69, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.98);
     }
     #siteHeader.header-scrolled #brandCornerLogo:hover {
-      border-color: rgba(255, 255, 255, 0.85);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(232, 246, 240, 0.34) 55%, rgba(255, 255, 255, 0.46) 100%);
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.98);
       box-shadow:
-        0 16px 34px -10px rgba(7, 22, 15, 0.38),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.32);
+        0 16px 34px -10px rgba(7, 22, 15, 0.48),
+        0 0 0 1px rgba(200, 160, 69, 0.35),
+        inset 0 1px 1.5px #ffffff;
     }
     .corner-logo-img {
       position: relative;
@@ -466,11 +466,7 @@
       z-index: 6;
       opacity: 0;
       will-change: transform, width, height;
-      transition:
-        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.25s ease;
+      transition: opacity 0.18s ease;
     }
     #navHoverPill {
       position: absolute;
@@ -489,9 +485,14 @@
       transition: opacity 0.28s ease;
     }
 
-    /* Floating Left Contact Bubble */
+    /* Floating Right Contact Bubble */
     .contact-fab {
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: manipulation;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      right: 14px;
+      left: auto;
     }
     .contact-fab-label {
       max-width: 0;
@@ -499,13 +500,6 @@
       overflow: hidden;
       white-space: nowrap;
       transition: max-width 0.35s ease, opacity 0.3s ease, margin 0.3s ease;
-    }
-    .contact-fab {
-      touch-action: manipulation;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      right: 14px;
-      left: auto;
     }
     @media (min-width: 1024px) {
       .contact-fab {
@@ -1190,22 +1184,28 @@
       transform: translate3d(0, -50%, 0);
     }
 
-    /* Mobile Home Hero: Uncropped Top Photo Showcase + Crisp Compact Bottom-Anchored Copy */
+    /* Mobile Home Hero: Per-Slide Right-Subject Framing so Farmer, Sprout & Roots are Fully Visible */
     @media (max-width: 767px) {
       #heroDawnSection {
-        min-height: 86vh !important;
-        padding-top: 4.75rem !important;
-        padding-bottom: 1.75rem !important;
+        min-height: 92svh !important;
+        padding-top: 4.5rem !important;
+        padding-bottom: 1.5rem !important;
         align-items: flex-end !important;
       }
-      #heroDawnSection .hero-slide img {
-        object-position: center 18% !important;
+      #heroDawnSection .hero-slide[data-slide="0"] img {
+        object-position: 73% center !important;
+      }
+      #heroDawnSection .hero-slide[data-slide="1"] img {
+        object-position: 77% 14% !important;
+      }
+      #heroDawnSection .hero-slide[data-slide="2"] img {
+        object-position: 74% center !important;
       }
       #heroDawnSection .hero-scrim-layer {
-        background: linear-gradient(180deg, rgba(4,13,8,0.10) 0%, rgba(4,13,8,0.16) 34%, rgba(4,13,8,0.82) 64%, rgba(4,13,8,0.97) 100%) !important;
+        background: linear-gradient(180deg, rgba(4,13,8,0.16) 0%, rgba(4,13,8,0.08) 28%, rgba(4,13,8,0.34) 48%, rgba(4,13,8,0.88) 70%, rgba(4,13,8,0.97) 100%) !important;
       }
       #heroDawnSection .hero-copy-wrap {
-        padding-top: 34vh !important;
+        padding-top: 42svh !important;
         padding-bottom: 0.25rem !important;
       }
       #heroEyebrow {
@@ -1213,19 +1213,19 @@
         letter-spacing: 0.14em !important;
       }
       #heroTitle {
-        font-size: 1.8rem !important;
-        line-height: 1.12 !important;
-        margin-bottom: 0.65rem !important;
+        font-size: 1.75rem !important;
+        line-height: 1.15 !important;
+        margin-bottom: 0.55rem !important;
       }
       #heroSubtitle {
-        font-size: 0.84rem !important;
-        line-height: 1.48 !important;
-        margin-bottom: 1.1rem !important;
+        font-size: 0.82rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 0.95rem !important;
       }
       #heroDawnSection .hero-cta-row a,
       #heroDawnSection .hero-cta-row button {
-        padding: 0.68rem 1.15rem !important;
-        font-size: 10.5px !important;
+        padding: 0.64rem 1.08rem !important;
+        font-size: 10px !important;
       }
     }
     .mobile-state-dot {
@@ -1306,28 +1306,159 @@
     }
 
 
-    /* Auto-hide navigation pill & mobile dock when viewing Leadership for distraction-free focus */
     #siteHeader {
       transition: padding 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 0.38s ease;
     }
-    #siteHeader.nav-hidden-focus {
-      transform: translateY(-135%);
-      opacity: 0;
-      pointer-events: none !important;
-    }
-    #siteHeader.nav-hidden-focus #headerPill {
-      pointer-events: none !important;
-    }
     #mobileDock {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(235, 245, 239, 0.30) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow: 0 10px 30px -10px rgba(7, 22, 15, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      border-radius: 9999px;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.38s ease;
+                  opacity 0.38s ease,
+                  background 0.35s ease;
     }
-    #mobileDock.nav-hidden-focus {
-      transform: translateY(150%);
+    #mobileDockGlidePill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0d261a 0%, #1b4d33 100%);
+      box-shadow: 0 6px 16px -4px rgba(7, 22, 15, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+      z-index: 1;
       opacity: 0;
-      pointer-events: none !important;
+      will-change: transform, width;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), width 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    #mobileDock .dock-item {
+      position: relative;
+      z-index: 2;
+      border-radius: 9999px;
+      color: #0d261a;
+      opacity: 0.54;
+      background: transparent;
+      transition: color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    #mobileDock .dock-item.dock-active {
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    /* Interactive Animated Layer for Our Science 4 USP Tiles (keeps original photos untouched) */
+    @keyframes uspShimmerSweep {
+      0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+      25% { opacity: 0.55; }
+      60% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+      100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes uspIconGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(235, 210, 150, 0)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(235, 210, 150, 0.72)); }
+    }
+    @keyframes uspBadgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+    }
+    .usp-sci-card {
+      position: relative;
+      isolation: isolate;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.42s ease;
+    }
+    .usp-sci-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(235, 210, 150, 0.22) 50%, transparent 65%);
+      transform: translateX(-130%) skewX(-18deg);
+      animation: uspShimmerSweep 6.5s ease-in-out infinite;
+    }
+    .usp-sci-card:nth-child(2)::after { animation-delay: 1.5s; }
+    .usp-sci-card:nth-child(3)::after { animation-delay: 3.0s; }
+    .usp-sci-card:nth-child(4)::after { animation-delay: 4.5s; }
+    .usp-sci-card:hover,
+    .usp-sci-card:active {
+      transform: translateY(-4px);
+      border-color: rgba(235, 210, 150, 0.65) !important;
+      box-shadow: 0 18px 36px -12px rgba(7, 22, 15, 0.55), 0 0 24px -6px rgba(200, 160, 69, 0.35);
+    }
+    .usp-sci-icon {
+      animation: uspIconGlow 3.6s ease-in-out infinite;
+    }
+    .usp-sci-card:nth-child(2) .usp-sci-icon { animation-delay: 0.9s; }
+    .usp-sci-card:nth-child(3) .usp-sci-icon { animation-delay: 1.8s; }
+    .usp-sci-card:nth-child(4) .usp-sci-icon { animation-delay: 2.7s; }
+    .usp-sci-meter {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      z-index: 12;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .usp-sci-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399 0%, #ebd296 100%);
+      box-shadow: 0 0 10px rgba(235, 210, 150, 0.75);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .usp-sci-card.is-inview .usp-sci-meter-fill {
+      width: 100%;
+    }
+    .usp-sci-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #34d399;
+      margin-right: 5px;
+      animation: uspBadgePulse 2.4s ease-out infinite;
+    }
+
+    /* Interactive Smooth Aurora & Cursor-Tracking Velvet Spotlight Footer (Zero Dot/Spot Glitches) */
+    @keyframes footerAuroraShift {
+      0%, 100% { background-position: 0% 50%, 100% 50%, 50% 50%; }
+      50% { background-position: 100% 50%, 0% 50%, 50% 50%; }
+    }
+    .rhizoma-footer {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+      background-color: #06150e;
+      background-image:
+        radial-gradient(ellipse 68% 120% at 18% 50%, rgba(34, 108, 69, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 62% 110% at 86% 50%, rgba(190, 148, 58, 0.24) 0%, transparent 65%),
+        linear-gradient(125deg, #05130c 0%, #0d2c1d 50%, #061810 100%);
+      background-size: 160% 160%, 160% 160%, 100% 100%;
+      animation: footerAuroraShift 14s ease-in-out infinite;
+    }
+    .rhizoma-footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(52, 211, 153, 0.16) 0%,
+        rgba(235, 210, 150, 0.08) 38%,
+        transparent 72%
+      );
+    }
+    .rhizoma-footer.is-hovered::after {
+      opacity: 1;
     }
 
   </style>
@@ -1365,24 +1496,25 @@
     </div>
   </header>
 
-  <!-- MATCHING AIRY FROSTED-CRYSTAL 5-ICON MOBILE BOTTOM DOCK -->
-  <nav id="mobileDock" class="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl crystal-glass px-1 py-1.5 grid grid-cols-6 gap-0.5" aria-label="Mobile Navigation">
-    <button type="button" data-nav="home" class="dock-item flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-semibold transition-all">
+  <!-- MATCHING AIRY FROSTED-CRYSTAL 6-ICON MOBILE BOTTOM PILL DOCK -->
+  <nav id="mobileDock" class="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-full px-1.5 py-1.5 grid grid-cols-6 gap-0.5 overflow-hidden" aria-label="Mobile Navigation">
+    <div id="mobileDockGlidePill" aria-hidden="true"></div>
+    <button type="button" data-nav="home" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
       <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i><span>Home</span>
     </button>
-    <button type="button" data-nav="science" class="dock-item flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-semibold transition-all">
+    <button type="button" data-nav="science" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
       <i data-lucide="dna" class="w-4 h-4 mb-0.5"></i><span>Science</span>
     </button>
-    <button type="button" data-nav="products" class="dock-item flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-semibold transition-all">
+    <button type="button" data-nav="products" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
       <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i><span>Solutions</span>
     </button>
-    <button type="button" data-nav="validation" class="dock-item flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-semibold transition-all">
+    <button type="button" data-nav="validation" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
       <i data-lucide="sprout" class="w-4 h-4 mb-0.5"></i><span>Proof</span>
     </button>
-    <button type="button" data-nav="export" class="dock-item flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-semibold transition-all">
+    <button type="button" data-nav="export" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
       <i data-lucide="users" class="w-4 h-4 mb-0.5"></i><span>About</span>
     </button>
-    <button type="button" data-nav="contact" class="dock-item flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-semibold transition-all">
+    <button type="button" data-nav="contact" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
       <i data-lucide="phone-call" class="w-4 h-4 mb-0.5"></i><span>Contact</span>
     </button>
   </nav>
@@ -1404,11 +1536,11 @@
       <!-- Background Slides starting with Dark Farm Field brightening into Golden Sunrise -->
       <div class="absolute inset-0">
         <div class="hero-slide active-slide absolute inset-0" data-slide="0">
-          <img loading="lazy" decoding="async" src="assets/hero_slide0_soil_revival.webp" alt="Cracked degraded soil awakening into rich dark living earth with a green sprout at sunrise" class="hero-dawn-img w-full h-full object-cover object-[76%_center]" />
+          <img loading="eager" fetchpriority="high" decoding="async" src="assets/hero_slide0_soil_revival.webp" alt="Cracked degraded soil awakening into rich dark living earth with a green sprout at sunrise" class="hero-dawn-img w-full h-full object-cover object-[76%_center]" />
           <div class="hero-scrim-layer absolute inset-0" style="background: linear-gradient(92deg, rgba(4,13,8,0.94) 0%, rgba(4,13,8,0.72) 42%, rgba(4,13,8,0.18) 68%, rgba(4,13,8,0.06) 100%);"></div>
         </div>
         <div class="hero-slide inactive-slide absolute inset-0" data-slide="1">
-          <img loading="lazy" decoding="async" src="assets/hero_slide1_farmer_right.webp" alt="Proud Indian farmer standing on the right holding rich living soil and fresh leaves at sunrise" class="hero-dawn-img w-full h-full object-cover object-[78%_20%]" />
+          <img loading="eager" decoding="async" src="assets/hero_slide1_farmer_right.webp" alt="Proud Indian farmer standing on the right holding rich living soil and fresh leaves at sunrise" class="hero-dawn-img w-full h-full object-cover object-[78%_20%]" />
           <div class="hero-scrim-layer absolute inset-0" style="background: linear-gradient(92deg, rgba(4,13,8,0.94) 0%, rgba(4,13,8,0.74) 44%, rgba(4,13,8,0.14) 68%, rgba(4,13,8,0.04) 100%);"></div>
         </div>
         <div class="hero-slide inactive-slide absolute inset-0" data-slide="2">
@@ -2016,7 +2148,7 @@
     </section>
 
     <!-- Act 3: Bright Farming Sunrise Soul + Curated Visual Gateways -->
-    <section class="py-10 lg:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+    <section class="py-5 sm:py-8 lg:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
       <div class="hidden md:flex reveal relative rounded-3xl overflow-hidden h-64 sm:h-72 shadow-lg border border-stone-200/80 items-end">
         <img loading="lazy" decoding="async" src="assets/indian_farmers_field.webp" alt="Indian farmers walking together through lush green Gujarat farmland at sunrise" class="absolute inset-0 w-full h-full object-cover object-center" />
         <div class="absolute inset-0" style="background: linear-gradient(95deg, rgba(7,22,15,0.82) 0%, rgba(7,22,15,0.38) 52%, rgba(7,22,15,0.06) 100%);"></div>
@@ -2028,11 +2160,11 @@
       </div>
       <!-- Official Rhizoma Brand Film Showcase -->
       <div class="reveal rounded-3xl bg-forest-950 text-white border border-forest-800 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-        <div class="lg:col-span-5 p-4 pb-2 md:p-7 sm:p-10 space-y-2 md:space-y-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne-500/20 border border-champagne-400/35 text-champagne-300 text-[10px] font-bold uppercase tracking-widest">
-            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Official Brand Film
+        <div class="lg:col-span-5 p-3.5 pb-1.5 md:p-7 sm:p-9 space-y-1.5 md:space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 md:px-3 md:py-1 rounded-full bg-champagne-500/20 border border-champagne-400/35 text-champagne-300 text-[9.5px] md:text-[10px] font-bold uppercase tracking-widest">
+            <i data-lucide="play-circle" class="w-3 h-3 md:w-3.5 md:h-3.5"></i> Official Brand Film
           </span>
-          <h3 class="font-display tracking-[-0.02em] text-2xl sm:text-3xl font-semibold leading-tight">
+          <h3 class="font-display tracking-[-0.025em] text-[15px] min-[390px]:text-[16.5px] sm:text-2xl lg:text-[1.7rem] font-semibold leading-tight whitespace-nowrap">
             Inside Rhizoma: <span class="text-champagne-300 italic">Our Science &amp; Solutions</span>
           </h3>
           <p class="hidden md:block text-xs sm:text-sm text-white/80 leading-relaxed">
@@ -2048,15 +2180,15 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-7 p-4 sm:p-6 lg:pl-0">
+        <div class="lg:col-span-7 p-3.5 pt-2 sm:p-5 lg:pl-0">
           <a href="https://youtu.be/txLRXKasY9g" target="_blank" rel="noopener noreferrer" aria-label="Play Rhizoma Official Brand Film on YouTube" class="group relative block w-full aspect-video rounded-2xl overflow-hidden border border-white/15 bg-forest-950 shadow-2xl">
             <img loading="lazy" decoding="async" src="assets/living_soil_roots.webp" alt="Rhizoma Advance Biotech Official Film" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 50%, rgba(7,22,15,0.28) 0%, rgba(7,22,15,0.72) 100%);"></div>
             <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-champagne-500 group-hover:bg-champagne-400 text-forest-950 flex items-center justify-center shadow-[0_0_40px_rgba(200,160,69,0.65)] transition-transform duration-300 group-hover:scale-110">
-                <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current"></i>
+              <span class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-champagne-500 group-hover:bg-champagne-400 text-forest-950 flex items-center justify-center shadow-[0_0_40px_rgba(200,160,69,0.65)] transition-transform duration-300 group-hover:scale-110">
+                <i data-lucide="play" class="w-6 h-6 sm:w-8 sm:h-8 ml-1 fill-current"></i>
               </span>
-              <span class="mt-4 px-4 py-1.5 rounded-full bg-forest-950/80 backdrop-blur-md border border-white/20 text-xs font-semibold text-white tracking-wide">
+              <span class="mt-3 px-3.5 py-1 rounded-full bg-forest-950/80 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-semibold text-white tracking-wide">
                 Play Official Rhizoma Film on YouTube
               </span>
             </div>
@@ -2115,64 +2247,68 @@
         </div>
 
         <div class="lg:col-span-7 grid grid-cols-2 gap-2.5 md:gap-5">
-          <div class="usp-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
+          <div class="usp-card usp-sci-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
             <img loading="lazy" decoding="async" src="assets/usp_thermal.webp" alt="Freezing frost meeting sunlit desert heat" class="usp-bg-img absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,22,15,0.22) 0%, rgba(7,22,15,0.82) 100%);"></div>
             <div class="relative z-10 p-3 md:p-6 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight">Thermal Resilience</span>
-                <i data-lucide="thermometer" class="w-5 h-5 text-champagne-300"></i>
+                <span class="inline-flex items-center px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight"><span class="usp-sci-dot"></span>Thermal Resilience</span>
+                <i data-lucide="thermometer" class="usp-sci-icon w-5 h-5 text-champagne-300 shrink-0"></i>
               </div>
               <div class="mt-4 md:mt-8">
                 <div class="font-display tracking-[-0.02em] text-base sm:text-xl md:text-3xl font-bold text-white drop-shadow leading-tight">5&deg;C to 50&deg;C</div>
                 <p class="text-[10px] md:text-xs text-white/90 mt-1 md:mt-1.5 leading-snug md:leading-relaxed">Survives and stays active from freezing winter soils to extreme 50&deg;C field heat.</p>
               </div>
             </div>
+            <div class="usp-sci-meter" aria-hidden="true"><div class="usp-sci-meter-fill"></div></div>
           </div>
 
-          <div class="usp-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
+          <div class="usp-card usp-sci-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
             <img loading="lazy" decoding="async" src="assets/usp_ph.webp" alt="Alpine mountains and mineral water" class="usp-bg-img absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,22,15,0.22) 0%, rgba(7,22,15,0.82) 100%);"></div>
             <div class="relative z-10 p-3 md:p-6 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight">Broad pH Adaptability</span>
-                <i data-lucide="flask-conical" class="w-5 h-5 text-champagne-300"></i>
+                <span class="inline-flex items-center px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight"><span class="usp-sci-dot"></span>Broad pH Adaptability</span>
+                <i data-lucide="flask-conical" class="usp-sci-icon w-5 h-5 text-champagne-300 shrink-0"></i>
               </div>
               <div class="mt-4 md:mt-8">
                 <div class="font-display tracking-[-0.02em] text-base sm:text-xl md:text-3xl font-bold text-white drop-shadow leading-tight">pH 4.5 to 9.0</div>
                 <p class="text-[10px] md:text-xs text-white/90 mt-1 md:mt-1.5 leading-snug md:leading-relaxed">Functional across strongly acidic, neutral, and alkaline agricultural soils worldwide.</p>
               </div>
             </div>
+            <div class="usp-sci-meter" aria-hidden="true"><div class="usp-sci-meter-fill"></div></div>
           </div>
 
-          <div class="usp-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
+          <div class="usp-card usp-sci-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
             <img loading="lazy" decoding="async" src="assets/usp_salinity.webp" alt="Natural salt flats and saline soil" class="usp-bg-img absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,22,15,0.22) 0%, rgba(7,22,15,0.82) 100%);"></div>
             <div class="relative z-10 p-3 md:p-6 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight">Salinity Tolerance</span>
-                <i data-lucide="droplets" class="w-5 h-5 text-champagne-300"></i>
+                <span class="inline-flex items-center px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight"><span class="usp-sci-dot"></span>Salinity Tolerance</span>
+                <i data-lucide="droplets" class="usp-sci-icon w-5 h-5 text-champagne-300 shrink-0"></i>
               </div>
               <div class="mt-4 md:mt-8">
                 <div class="font-display tracking-[-0.02em] text-base sm:text-xl md:text-3xl font-bold text-white drop-shadow leading-tight">High-Salinity Ready</div>
                 <p class="text-[10px] md:text-xs text-white/90 mt-1 md:mt-1.5 leading-snug md:leading-relaxed">Effective in salt-affected coastal, arid, and intensively irrigated lands.</p>
               </div>
             </div>
+            <div class="usp-sci-meter" aria-hidden="true"><div class="usp-sci-meter-fill"></div></div>
           </div>
 
-          <div class="usp-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
+          <div class="usp-card usp-sci-card group relative rounded-2xl overflow-hidden min-h-[145px] md:min-h-[220px] border border-stone-200/30 shadow-xl bg-forest-950 text-white">
             <img loading="lazy" decoding="async" src="assets/usp_pesticide.webp" alt="Lush dewy green crop leaves in sunlight" class="usp-bg-img absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,22,15,0.22) 0%, rgba(7,22,15,0.82) 100%);"></div>
             <div class="relative z-10 p-3 md:p-6 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight">Pesticide Compatibility</span>
-                <i data-lucide="shield-check" class="w-5 h-5 text-champagne-300"></i>
+                <span class="inline-flex items-center px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-forest-950/70 backdrop-blur-md border border-white/20 text-[8.5px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest text-champagne-300 leading-tight"><span class="usp-sci-dot"></span>Pesticide Compatibility</span>
+                <i data-lucide="shield-check" class="usp-sci-icon w-5 h-5 text-champagne-300 shrink-0"></i>
               </div>
               <div class="mt-4 md:mt-8">
                 <div class="font-display tracking-[-0.02em] text-base sm:text-xl md:text-3xl font-bold text-white drop-shadow leading-tight">Maintains Viability</div>
                 <p class="text-[10px] md:text-xs text-white/90 mt-1 md:mt-1.5 leading-snug md:leading-relaxed">Maintains microbial viability alongside standard field pesticide treatments.</p>
               </div>
             </div>
+            <div class="usp-sci-meter" aria-hidden="true"><div class="usp-sci-meter-fill"></div></div>
           </div>
         </div>
       </div>
@@ -2227,16 +2363,6 @@
           </div>
         </div>
       </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ======================================================== -->
-  <!-- DEDICATED CHAPTER: LEADERSHIP & EXECUTIVE BOARD          -->
-  <!-- ======================================================== -->
-  <section id="leadershipSection" class="relative bg-gradient-to-b from-[#efeee8] via-alabaster to-[#ebe9e1] border-t border-stone-200/90 py-16 sm:py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     </div>
   </section>
 
@@ -2244,7 +2370,7 @@
   <!-- PAGE 3: SOLUTIONS (SOLUTION-FIRST 3D SPOTLIGHT STAGE)    -->
   <!-- ======================================================== -->
   <section id="page-products" class="page-view bg-forest-950 text-white">
-    <div class="relative pt-24 pb-14 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="relative pt-14 pb-12 lg:pt-18 lg:pb-16 overflow-hidden">
       <div class="morph-orb absolute top-10 left-1/4 w-96 h-96 bg-forest-600/20 blur-3xl pointer-events-none"></div>
       <div class="morph-orb absolute top-24 right-1/5 w-80 h-80 bg-champagne-500/15 blur-3xl pointer-events-none"></div>
 
@@ -2398,30 +2524,31 @@
   <!-- ======================================================== -->
   <section id="page-export" class="page-view bg-[#06130c] text-white">
     <!-- Cinematic Human Legacy Hero (Father & Son Looking Over Sunlit Indian Farmland) -->
-    <div class="relative pt-24 min-h-[450px] lg:min-h-[500px] flex items-end overflow-hidden bg-forest-950">
-      <img loading="lazy" decoding="async" src="assets/future_father_son.webp" alt="Indian farmer holding his young son's hand looking out over lush sunlit farmland at sunrise" class="absolute inset-0 w-full h-full object-cover object-center" />
-      <div class="absolute inset-0" style="background: linear-gradient(95deg, rgba(6,19,12,0.92) 0%, rgba(6,19,12,0.58) 48%, rgba(6,19,12,0.18) 100%), linear-gradient(180deg, rgba(6,19,12,0.15) 0%, rgba(6,19,12,0.88) 100%);"></div>
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+    <div class="relative min-h-[560px] sm:min-h-[540px] lg:min-h-[510px] flex items-end overflow-hidden bg-forest-950">
+      <img loading="lazy" decoding="async" src="assets/future_father_son.webp" alt="Indian farmer holding his young son's hand looking out over lush sunlit farmland at sunrise" class="absolute inset-0 w-full h-full object-cover object-[42%_12%] sm:object-[44%_22%] lg:object-center" />
+      <div class="absolute inset-0 md:hidden" style="background: linear-gradient(180deg, rgba(6,19,12,0.08) 0%, rgba(6,19,12,0.06) 36%, rgba(6,19,12,0.52) 56%, rgba(6,19,12,0.94) 80%, rgba(6,19,12,0.98) 100%);"></div>
+      <div class="absolute inset-0 hidden md:block" style="background: linear-gradient(95deg, rgba(6,19,12,0.92) 0%, rgba(6,19,12,0.58) 48%, rgba(6,19,12,0.18) 100%), linear-gradient(180deg, rgba(6,19,12,0.15) 0%, rgba(6,19,12,0.88) 100%);"></div>
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-[275px] pb-6 sm:pt-36 sm:pb-10 lg:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
           <div class="lg:col-span-7">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne-500/20 border border-champagne-400/40 mb-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-champagne-500/20 border border-champagne-400/40 mb-3 sm:mb-4">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-champagne-300">About Rhizoma Advance Biotech</span>
+              <span class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-champagne-300">About Rhizoma Advance Biotech</span>
             </div>
-            <h2 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-white">
+            <h2 class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
               Who We Are &amp; <span class="bg-gradient-to-r from-champagne-300 to-emerald-300 bg-clip-text text-transparent">The Future We&rsquo;re Building.</span>
             </h2>
-            <p class="text-sm sm:text-base text-white/85 mt-4 max-w-2xl leading-relaxed">
+            <p class="text-xs sm:text-base text-white/85 mt-3 sm:mt-4 max-w-2xl leading-relaxed">
               Rhizoma Advance Biotech is more than a company - it is a movement toward regenerative, resilient, and responsible agriculture that leaves living soil for the next generation.
             </p>
           </div>
           <div class="lg:col-span-5 lg:flex lg:justify-end">
-            <div class="p-5 sm:p-6 rounded-2xl bg-forest-950/75 backdrop-blur-md border border-champagne-400/35 shadow-2xl max-w-sm">
-              <div class="font-display text-lg sm:text-xl font-bold text-white leading-snug">
-                Healthy Soil.<br/>Healthy Crops.<br/>Healthy Planet.<br/>
+            <div class="p-4 sm:p-6 rounded-2xl bg-forest-950/80 backdrop-blur-md border border-champagne-400/35 shadow-2xl max-w-sm">
+              <div class="font-display text-base sm:text-xl font-bold text-white leading-snug">
+                Healthy Soil. <br class="hidden sm:block" />Healthy Crops.<br/>Healthy Planet. <br class="hidden sm:block" />
                 <span class="text-champagne-300">Better Future.</span>
               </div>
-              <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-emerald-300 font-semibold uppercase tracking-widest">
+              <div class="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-white/15 text-[10px] sm:text-[11px] text-emerald-300 font-semibold uppercase tracking-widest">
                 Science in our roots &bull; Impact in your fields
               </div>
             </div>
@@ -2430,7 +2557,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-14 lg:space-y-16">
       <!-- Founding Leadership & Board of Directors (MD -> CSO -> ED) -->
       <div>
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9">
@@ -2484,7 +2611,7 @@
                 02 &bull; Chief Scientific Officer
               </span>
               <div class="leader-portrait-frame relative z-10 w-[56%] max-w-[205px] sm:w-[60%] sm:max-w-[240px] lg:w-[86%] lg:max-w-[320px] aspect-[4/4.1] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8f7f3] to-[#e9ece6]">
-                <img loading="lazy" decoding="async" src="assets/director_cso_nikul.webp" alt="Dr. Nikul B. Chavada, Co-Founder, Director and Chief Scientific Officer of Rhizoma Advance Biotech" class="w-full h-full object-cover object-top mix-blend-multiply" />
+                <img loading="lazy" decoding="async" src="assets/director_cso_nikul_v3.jpeg" alt="Dr. Nikul B. Chavada, Co-Founder, Director and Chief Scientific Officer of Rhizoma Advance Biotech" class="w-full h-full object-cover object-top mix-blend-multiply" />
               </div>
             </div>
             <div class="p-6 sm:p-7 flex-1 flex flex-col">
@@ -2532,51 +2659,21 @@
           </article>
         </div>
 
-        <!-- Row 2: Executive C-Suite Leadership (CBO & COO) -->
-        <div class="mt-10 pt-9 border-t border-stone-200/80">
+        <!-- Row 2: Executive C-Suite Leadership (COO & CBO) -->
+        <div class="mt-12 pt-10 border-t border-white/15">
           <div class="flex items-center justify-center gap-3 mb-7">
-            <span class="h-px w-12 sm:w-20 bg-stone-300"></span>
-            <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-champagne-600">Executive Leadership</span>
-            <span class="h-px w-12 sm:w-20 bg-stone-300"></span>
+            <span class="h-px w-12 sm:w-20 bg-white/20"></span>
+            <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-champagne-400">Executive Leadership</span>
+            <span class="h-px w-12 sm:w-20 bg-white/20"></span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto items-stretch">
-            <!-- 4. Chief Business Officer: Chaitanya (Deep) Bhuva -->
-            <article class="leader-3d-card group rounded-3xl bg-[#0a1c13] border border-white/12 hover:border-champagne-400/55 overflow-hidden flex flex-col">
-              <div class="relative pt-5 pb-6 px-5 bg-gradient-to-b from-forest-950 via-forest-900 to-[#123322] flex flex-col items-center justify-center overflow-hidden">
-                <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-40 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(200,160,69,0.24) 0%, rgba(200,160,69,0) 72%);"></div>
-                <span class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-champagne-400/35 text-champagne-300 text-[10px] font-bold uppercase tracking-[0.16em] mb-4">
-                  04 &bull; Chief Business Officer
-                </span>
-                <div class="leader-portrait-frame relative z-10 w-[56%] max-w-[205px] sm:w-[60%] sm:max-w-[240px] lg:w-[82%] lg:max-w-[300px] aspect-[4/4.1] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8f7f3] to-[#e9ece6] flex flex-col items-center justify-center p-6">
-                  <div class="w-20 h-20 rounded-full bg-forest-900 border-2 border-champagne-400/70 text-champagne-300 flex items-center justify-center shadow-lg">
-                    <span class="font-display text-2xl font-extrabold tracking-tight">CB</span>
-                  </div>
-                  <span class="mt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-forest-800/70">Portrait Coming Soon</span>
-                </div>
-              </div>
-              <div class="p-6 sm:p-7 flex-1 flex flex-col">
-                <div class="text-center">
-                  <h4 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">Chaitanya (Deep) Bhuva</h4>
-                  <div class="text-xs font-semibold text-champagne-300 mt-1">Chief Business Officer (CBO)</div>
-                </div>
-                <div class="flex flex-wrap justify-center gap-1.5 mt-4 mb-4">
-                  <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold text-emerald-200">Financial Strategy</span>
-                  <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold text-emerald-200">Commercial Operations</span>
-                  <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold text-emerald-200">Strategic Procurement</span>
-                </div>
-                <p class="text-xs sm:text-[13px] text-white/75 leading-relaxed">
-                  Chaitanya (Deep) Bhuva leads financial strategy and commercial management at Rhizoma Advance Biotech. His key areas of leadership include financial planning, business finance, procurement strategy, resource optimisation, and commercial operations. He plays a crucial role in strengthening the company&rsquo;s financial framework, driving commercial efficiency, managing strategic procurement, and establishing robust financial practices that enable business expansion and long-term growth.
-                </p>
-              </div>
-            </article>
-
-            <!-- 5. Chief Operating Officer: Abhishek Bhuva -->
+            <!-- 4. Chief Operating Officer: Abhishek Bhuva -->
             <article class="leader-3d-card group rounded-3xl bg-[#0a1c13] border border-white/12 hover:border-champagne-400/55 overflow-hidden flex flex-col">
               <div class="relative pt-5 pb-6 px-5 bg-gradient-to-b from-forest-950 via-forest-900 to-[#123322] flex flex-col items-center justify-center overflow-hidden">
                 <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-40 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(52,211,153,0.22) 0%, rgba(52,211,153,0) 72%);"></div>
                 <span class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold uppercase tracking-[0.16em] mb-4">
-                  05 &bull; Chief Operating Officer
+                  04 &bull; Chief Operating Officer
                 </span>
                 <div class="leader-portrait-frame relative z-10 w-[56%] max-w-[205px] sm:w-[60%] sm:max-w-[240px] lg:w-[82%] lg:max-w-[300px] aspect-[4/4.1] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8f7f3] to-[#e9ece6]">
                   <img loading="lazy" decoding="async" src="assets/director_coo_abhishek.webp" alt="Abhishek Bhuva, Chief Operating Officer (COO) of Rhizoma Advance Biotech" class="w-full h-full object-cover object-top mix-blend-multiply" />
@@ -2597,8 +2694,36 @@
                 </p>
               </div>
             </article>
+
+            <!-- 5. Chief Business Officer: Chaitanya Bhuva -->
+            <article class="leader-3d-card group rounded-3xl bg-[#0a1c13] border border-white/12 hover:border-champagne-400/55 overflow-hidden flex flex-col">
+              <div class="relative pt-5 pb-6 px-5 bg-gradient-to-b from-forest-950 via-forest-900 to-[#123322] flex flex-col items-center justify-center overflow-hidden">
+                <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-40 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(200,160,69,0.24) 0%, rgba(200,160,69,0) 72%);"></div>
+                <span class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-champagne-400/35 text-champagne-300 text-[10px] font-bold uppercase tracking-[0.16em] mb-4">
+                  05 &bull; Chief Business Officer
+                </span>
+                <div class="leader-portrait-frame relative z-10 w-[56%] max-w-[205px] sm:w-[60%] sm:max-w-[240px] lg:w-[82%] lg:max-w-[300px] aspect-[4/4.1] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8f7f3] to-[#e9ece6]">
+                  <img loading="lazy" decoding="async" src="assets/director_cbo_chaitanya_v3.jpeg" alt="Chaitanya Bhuva, Chief Business Officer (CBO) of Rhizoma Advance Biotech" class="w-full h-full object-cover object-top mix-blend-multiply" />
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                <div class="text-center">
+                  <h4 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">Chaitanya Bhuva</h4>
+                  <div class="text-xs font-semibold text-champagne-300 mt-1">Chief Business Officer (CBO)</div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-1.5 mt-4 mb-4">
+                  <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold text-emerald-200">Financial Strategy</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold text-emerald-200">Commercial Operations</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold text-emerald-200">Strategic Procurement</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-white/75 leading-relaxed">
+                  Chaitanya Bhuva leads financial strategy and commercial management at Rhizoma Advance Biotech. His key areas of leadership include financial planning, business finance, procurement strategy, resource optimisation, and commercial operations. He plays a crucial role in strengthening the company&rsquo;s financial framework, driving commercial efficiency, managing strategic procurement, and establishing robust financial practices that enable business expansion and long-term growth.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
+      </div>
 
       <!-- 2. OUR VISION FOR TOMORROW (5 Sleek Animated Executive Pillars) -->
       <div>
@@ -2690,8 +2815,8 @@
                 <path d="M332.9,34.8 L356.1,34.8 L356.1,29.0 L332.9,29.0 Z"/>
                 <path d="M349.1,176.9 L358.4,139.2 L374.6,116.0 L411.6,113.1 L416.2,124.7 L446.2,127.6 L462.4,130.5 L469.4,145.0 L487.9,185.6 L506.4,185.6 L501.7,206.0 L483.2,226.3 L480.9,252.4 L469.4,290.1 L453.2,316.2 L430.1,322.0 L423.1,295.9 L416.2,266.9 L416.2,237.9 L409.2,208.9 L393.1,203.1 L369.9,206.0 L353.8,188.5 Z"/>
                 <path d="M490.2,293.0 L497.1,293.0 L504.0,264.0 L501.7,255.3 L490.2,272.7 Z"/>
-                <path d="M450.9,101.5 L471.7,98.6 L485.5,101.5 L499.4,87.0 L522.5,69.6 L531.8,46.4 L522.5,20.3 L561.8,11.6 L631.2,5.8 L707.5,11.6 L786.1,29.0 L767.6,49.3 L758.4,72.5 L716.8,63.8 L700.6,92.8 L686.7,118.9 L679.8,110.2 L668.2,107.3 L670.5,130.5 L663.6,150.8 L640.5,162.4 L640.5,185.6 L628.9,191.5 L622.0,182.7 L626.6,217.6 L619.7,206.0 L615.0,174.0 L601.2,156.6 L591.9,156.6 L573.4,176.9 L566.5,197.3 L554.9,159.5 L548.0,156.6 L543.4,147.9 L520.2,145.0 L504.0,136.3 L524.9,156.6 L508.7,176.9 L487.9,182.7 L469.4,136.3 L471.7,113.1 Z"/>
-                <path d="M572.9,192.9 L577.6,198.7 L574.6,203.1 L572.7,198.7 Z"/>
+                <path d="M450.9,101.5 L471.7,98.6 L485.5,101.5 L499.4,87.0 L522.5,69.6 L531.8,46.4 L522.5,20.3 L561.8,11.6 L631.2,5.8 L707.5,11.6 L786.1,29.0 L767.6,49.3 L758.4,72.5 L716.8,63.8 L700.6,92.8 L686.7,118.9 L679.8,110.2 L668.2,107.3 L670.5,130.5 L663.6,150.8 L640.5,162.4 L640.5,185.6 L628.9,191.5 L622.0,182.7 L626.6,217.6 L619.7,206.0 L615.0,174.0 L601.2,156.6 L594.3,157.5 L592.4,157.7 L585.0,152.0 L567.7,155.0 L546.0,151.9 L543.4,147.9 L520.2,145.0 L504.0,136.3 L524.9,156.6 L508.7,176.9 L487.9,182.7 L469.4,136.3 L471.7,113.1 Z"/>
+                <path d="M573.4,191.9 L575.2,194.2 L577.6,198.3 L576.2,202.5 L573.9,203.2 L572.7,199.4 L572.9,194.7 Z"/>
                 <path d="M689.0,130.5 L702.9,121.8 L714.5,110.2 L723.7,92.8 L714.5,92.8 L705.2,113.1 L691.3,121.8 Z"/>
                 <path d="M608.1,206.0 L631.2,237.9 L654.3,243.7 L652.0,240.8 L626.6,223.4 L610.4,208.9 Z"/>
                 <path d="M640.5,214.7 L661.3,206.0 L663.6,229.2 L647.4,229.2 Z"/>
@@ -2709,8 +2834,8 @@
                 <path d="M332.9,34.8 L356.1,34.8 L356.1,29.0 L332.9,29.0 Z"/>
                 <path d="M349.1,176.9 L358.4,139.2 L374.6,116.0 L411.6,113.1 L416.2,124.7 L446.2,127.6 L462.4,130.5 L469.4,145.0 L487.9,185.6 L506.4,185.6 L501.7,206.0 L483.2,226.3 L480.9,252.4 L469.4,290.1 L453.2,316.2 L430.1,322.0 L423.1,295.9 L416.2,266.9 L416.2,237.9 L409.2,208.9 L393.1,203.1 L369.9,206.0 L353.8,188.5 Z"/>
                 <path d="M490.2,293.0 L497.1,293.0 L504.0,264.0 L501.7,255.3 L490.2,272.7 Z"/>
-                <path d="M450.9,101.5 L471.7,98.6 L485.5,101.5 L499.4,87.0 L522.5,69.6 L531.8,46.4 L522.5,20.3 L561.8,11.6 L631.2,5.8 L707.5,11.6 L786.1,29.0 L767.6,49.3 L758.4,72.5 L716.8,63.8 L700.6,92.8 L686.7,118.9 L679.8,110.2 L668.2,107.3 L670.5,130.5 L663.6,150.8 L640.5,162.4 L640.5,185.6 L628.9,191.5 L622.0,182.7 L626.6,217.6 L619.7,206.0 L615.0,174.0 L601.2,156.6 L591.9,156.6 L573.4,176.9 L566.5,197.3 L554.9,159.5 L548.0,156.6 L543.4,147.9 L520.2,145.0 L504.0,136.3 L524.9,156.6 L508.7,176.9 L487.9,182.7 L469.4,136.3 L471.7,113.1 Z"/>
-                <path d="M572.9,192.9 L577.6,198.7 L574.6,203.1 L572.7,198.7 Z"/>
+                <path d="M450.9,101.5 L471.7,98.6 L485.5,101.5 L499.4,87.0 L522.5,69.6 L531.8,46.4 L522.5,20.3 L561.8,11.6 L631.2,5.8 L707.5,11.6 L786.1,29.0 L767.6,49.3 L758.4,72.5 L716.8,63.8 L700.6,92.8 L686.7,118.9 L679.8,110.2 L668.2,107.3 L670.5,130.5 L663.6,150.8 L640.5,162.4 L640.5,185.6 L628.9,191.5 L622.0,182.7 L626.6,217.6 L619.7,206.0 L615.0,174.0 L601.2,156.6 L594.3,157.5 L592.4,157.7 L585.0,152.0 L567.7,155.0 L546.0,151.9 L543.4,147.9 L520.2,145.0 L504.0,136.3 L524.9,156.6 L508.7,176.9 L487.9,182.7 L469.4,136.3 L471.7,113.1 Z"/>
+                <path d="M573.4,191.9 L575.2,194.2 L577.6,198.3 L576.2,202.5 L573.9,203.2 L572.7,199.4 L572.9,194.7 Z"/>
                 <path d="M689.0,130.5 L702.9,121.8 L714.5,110.2 L723.7,92.8 L714.5,92.8 L705.2,113.1 L691.3,121.8 Z"/>
                 <path d="M608.1,206.0 L631.2,237.9 L654.3,243.7 L652.0,240.8 L626.6,223.4 L610.4,208.9 Z"/>
                 <path d="M640.5,214.7 L661.3,206.0 L663.6,229.2 L647.4,229.2 Z"/>
@@ -2718,20 +2843,28 @@
                 <path d="M652.0,284.3 L670.5,269.8 L691.3,255.3 L702.9,255.3 L714.5,269.8 L719.1,252.4 L735.3,284.3 L742.2,301.7 L735.3,327.8 L714.5,330.7 L702.9,322.0 L686.7,313.3 L654.3,319.1 L649.7,295.9 Z"/>
                 <path d="M774.6,353.9 L790.8,339.4 L800.0,327.8 L790.8,322.0 L786.1,342.3 L772.3,351.0 Z"/>
               </g>
-              <!-- Highlighted India Silhouette (Origin Hub) -->
-              <path d="M546.1,152.0 L550.3,160.1 L556.8,158.1 L557.2,165.3 L561.8,181.3 L567.6,197.0 L573.9,182.7 L584.5,164.8 L593.1,157.2 L596.5,146.5 L609.2,139.8 L612.7,137.8 L601.2,140.7 L592.4,141.6 L582.7,140.4 L573.4,132.9 L567.6,120.4 L559.5,118.4 L559.1,130.5 L551.4,142.1 L546.8,150.3 Z" fill="rgba(52,211,153,0.26)" stroke="#34d399" stroke-width="1.35" stroke-linejoin="round"/>
+              <!-- Highlighted Official India Silhouette (Complete Gujarat incl. Kutch & Saurashtra, Full Jammu & Kashmir, Ladakh, Northeast) -->
+              <path d="M546.0,151.9 L546.4,153.1 L547.7,154.2 L549.4,154.0 L550.8,153.8 L550.3,154.5 L548.8,155.3 L547.8,156.0 L548.3,157.1 L549.4,157.8 L550.4,159.1 L551.2,159.9 L552.4,160.3 L553.9,159.6 L555.3,158.1 L555.8,156.8 L556.3,155.8 L556.4,157.5 L556.7,159.1 L556.9,161.3 L556.8,165.1 L557.2,168.0 L557.9,171.2 L559.1,175.5 L560.0,178.3 L561.4,183.0 L562.7,186.1 L564.7,191.6 L566.3,195.8 L567.7,197.0 L569.2,194.9 L571.4,193.5 L573.0,190.3 L573.0,185.8 L574.0,182.5 L573.6,178.4 L573.8,175.1 L576.0,173.4 L578.6,171.3 L581.0,169.1 L584.4,164.6 L586.8,163.0 L589.4,160.4 L589.7,158.1 L592.4,157.7 L594.3,157.5 L594.0,154.2 L592.9,149.5 L594.0,147.1 L593.0,144.2 L596.0,145.2 L596.5,147.1 L600.8,147.6 L602.1,148.5 L599.3,151.3 L599.9,153.8 L601.6,151.6 L602.0,155.6 L603.2,156.7 L604.2,153.1 L606.1,150.7 L607.5,147.6 L608.5,143.1 L610.8,141.7 L613.5,139.4 L611.9,136.3 L607.8,135.2 L604.5,137.3 L600.4,139.9 L600.8,142.6 L596.1,142.9 L593.9,141.2 L593.3,139.0 L592.0,141.1 L592.3,143.1 L588.3,143.8 L583.1,140.8 L577.9,139.7 L573.6,136.8 L575.3,132.9 L571.4,130.8 L569.7,129.1 L570.5,126.1 L572.1,124.8 L570.9,122.3 L572.6,120.5 L573.2,118.5 L571.6,116.6 L569.2,115.7 L566.3,114.2 L563.1,113.0 L560.4,113.2 L557.5,113.6 L556.1,116.0 L557.4,118.2 L557.9,120.6 L558.7,123.5 L560.7,126.0 L560.9,128.6 L559.2,133.0 L556.8,136.2 L551.4,139.1 L549.1,142.0 L550.7,145.8 L552.4,148.9 L549.9,150.3 L547.4,150.5 Z" fill="rgba(16,92,61,0.92)" stroke="#34d399" stroke-width="1.35" stroke-linejoin="round"/>
+              <!-- Lakshadweep & Andaman and Nicobar Islands -->
+              <g fill="#34d399" opacity="0.9">
+                <circle cx="603.1" cy="182.3" r="1.15"/>
+                <circle cx="602.8" cy="186.6" r="1.15"/>
+                <circle cx="605.3" cy="200.0" r="1.1"/>
+                <circle cx="556.3" cy="189.8" r="0.95"/>
+                <circle cx="557.2" cy="196.4" r="0.95"/>
+              </g>
               <!-- Glowing Hub Aura on Junagadh, Gujarat -->
-              <circle cx="551.4" cy="158.0" r="48" fill="url(#indiaGlow)"/>
+              <circle cx="551.3" cy="158.0" r="48" fill="url(#indiaGlow)"/>
               <!-- Animated Curved Reach Arcs Radiating from Junagadh, Gujarat -->
               <g fill="none" stroke="url(#arcGrad)" stroke-width="1.6" opacity="0.82">
-                <path class="map-arc-flow" d="M551.4,158.0 Q481.5,40.4 411.6,75.4"/> <path class="map-arc-flow" d="M551.4,158.0 Q497.6,186.0 443.9,226.3"/> <path class="map-arc-flow" d="M551.4,158.0 Q523.1,130.8 494.8,150.8"/> <path class="map-arc-flow" d="M551.4,158.0 Q624.8,133.0 698.3,293.0"/> <path class="map-arc-flow" d="M551.4,158.0 Q604.0,93.9 656.6,118.9"/> <path class="map-arc-flow" d="M551.4,158.0 Q356.6,12.3 161.8,107.3"/> <path class="map-arc-flow" d="M551.4,158.0 Q402.9,203.0 254.3,264.0"/>
+                <path class="map-arc-flow" d="M551.3,158.0 Q481.5,40.4 411.6,75.4"/> <path class="map-arc-flow" d="M551.3,158.0 Q497.6,186.0 443.9,226.3"/> <path class="map-arc-flow" d="M551.3,158.0 Q523.1,130.8 494.8,150.8"/> <path class="map-arc-flow" d="M551.3,158.0 Q624.8,133.0 698.3,293.0"/> <path class="map-arc-flow" d="M551.3,158.0 Q604.0,93.9 656.6,118.9"/> <path class="map-arc-flow" d="M551.3,158.0 Q356.6,12.3 161.8,107.3"/> <path class="map-arc-flow" d="M551.3,158.0 Q402.9,203.0 254.3,264.0"/>
               </g>
               <!-- Global Environment Destination Beacons -->
               <g><circle cx="411.6" cy="75.4" r="3.6" fill="#ebd296"/><circle cx="411.6" cy="75.4" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="411.6" y="66.4" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">EUROPE</text></g> <g><circle cx="443.9" cy="226.3" r="3.6" fill="#ebd296"/><circle cx="443.9" cy="226.3" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="443.9" y="217.3" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">AFRICA</text></g> <g><circle cx="494.8" cy="150.8" r="3.6" fill="#ebd296"/><circle cx="494.8" cy="150.8" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="494.8" y="141.8" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">MIDDLE EAST</text></g> <g><circle cx="698.3" cy="293.0" r="3.6" fill="#ebd296"/><circle cx="698.3" cy="293.0" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="698.3" y="284.0" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">AUSTRALIA</text></g> <g><circle cx="656.6" cy="118.9" r="3.6" fill="#ebd296"/><circle cx="656.6" cy="118.9" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="656.6" y="109.9" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">EAST ASIA</text></g> <g><circle cx="161.8" cy="107.3" r="3.6" fill="#ebd296"/><circle cx="161.8" cy="107.3" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="161.8" y="98.3" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">NORTH AMERICA</text></g> <g><circle cx="254.3" cy="264.0" r="3.6" fill="#ebd296"/><circle cx="254.3" cy="264.0" r="3.6" fill="none" stroke="#ebd296" stroke-width="1.4" class="map-beacon-ring"/><text x="254.3" y="255.0" text-anchor="middle" fill="rgba(235,210,150,0.82)" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">SOUTH AMERICA</text></g>
               <!-- Primary Origin Beacon: Junagadh, Gujarat, India -->
-              <circle cx="551.4" cy="158.0" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="551.4" cy="158.0" r="6" fill="none" stroke="#34d399" stroke-width="2" class="map-beacon-ring"/>
-              <g transform="translate(551.4, 180.0)">
+              <circle cx="551.3" cy="158.0" r="3.2" fill="#34d399" stroke="#ffffff" stroke-width="1.35"/>
+              <circle cx="551.3" cy="158.0" r="4.2" fill="none" stroke="#34d399" stroke-width="1.6" class="map-beacon-ring"/>
+              <g transform="translate(551.3, 222.0)">
                 <rect x="-74" y="-11" width="148" height="20" rx="10" fill="rgba(6,19,12,0.88)" stroke="rgba(52,211,153,0.65)" stroke-width="1"/>
                 <text x="0" y="2.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">JUNAGADH, GUJARAT</text>
               </g>
@@ -2962,7 +3095,7 @@
   <!-- ======================================================== -->
   <!-- PAGE 6: CONTACT US (DIRECT CALL, WHATSAPP, EMAIL & MAP)  -->
   <!-- ======================================================== -->
-  <section id="page-contact" class="page-view bg-alabaster border-t border-stone-200/80 pt-24 pb-16 lg:pt-28 lg:pb-20 min-h-[82vh]">
+  <section id="page-contact" class="page-view bg-alabaster border-t border-stone-200/80 pt-12 pb-12 lg:pt-14 lg:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-champagne-600">Get In Touch</span>
@@ -3023,58 +3156,88 @@
         </a>
       </div>
 
-      <!-- Quick Copy & Official Channels Bar -->
-      <div class="mt-6 rounded-2xl bg-white border border-stone-200/90 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-          <button type="button" data-copy-text="+91 9000381005" class="copy-quick-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-50 hover:bg-forest-900 text-forest-950 hover:text-white border border-forest-900/15 text-xs font-semibold transition-all">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy Phone: +91 9000381005</span>
-          </button>
-          <button type="button" data-copy-text="Rhizomaadvancebiotech@gmail.com" class="copy-quick-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-50 hover:bg-forest-900 text-forest-950 hover:text-white border border-forest-900/15 text-xs font-semibold transition-all">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy Email</span>
-          </button>
+      <!-- Business Inquiry & Customer Care Helpline Banner -->
+      <div class="mt-6 rounded-2xl bg-gradient-to-r from-forest-950 via-forest-900 to-forest-950 text-white shadow-md p-4 sm:p-5 border border-champagne-400/30 divide-y divide-white/12">
+        <!-- Row 1: Business Inquiry -->
+        <div class="pb-4 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+          <div class="flex items-center gap-3.5 text-center sm:text-left">
+            <span class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 flex items-center justify-center shrink-0">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Business Inquiry</div>
+              <div class="font-display text-lg sm:text-xl font-bold text-white tracking-wide">+91 9000381005</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <a href="tel:+919000381005" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-forest-950 text-xs font-bold transition-all shadow-sm">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+              <span>Call Business Inquiry</span>
+            </a>
+            <button type="button" data-copy-text="+91 9000381005" class="copy-quick-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold transition-all">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Number</span>
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5 text-xs text-stone-600">
-          <span class="font-semibold text-forest-950">Follow Rhizoma:</span>
-          <a href="https://youtube.com/@rhizoma_advance_biotech" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-alabaster hover:bg-forest-900 hover:text-white border border-stone-200 font-semibold transition-colors">YouTube</a>
-          <a href="https://www.instagram.com/rhizoma_ab" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-alabaster hover:bg-forest-900 hover:text-white border border-stone-200 font-semibold transition-colors">Instagram</a>
-          <a href="https://www.facebook.com/rhizoma.ab" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-alabaster hover:bg-forest-900 hover:text-white border border-stone-200 font-semibold transition-colors">Facebook</a>
+        <!-- Row 2: Customer Care Helpline -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+          <div class="flex items-center gap-3.5 text-center sm:text-left">
+            <span class="w-11 h-11 rounded-xl bg-champagne-500/20 border border-champagne-400/50 text-champagne-300 flex items-center justify-center shrink-0">
+              <i data-lucide="headset" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-300">Customer Care Helpline</div>
+              <div class="font-display text-lg sm:text-xl font-bold text-white tracking-wide">+91 8460079940</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <a href="tel:+918460079940" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-champagne-500 hover:bg-champagne-400 text-forest-950 text-xs font-bold transition-all shadow-sm">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+              <span>Call Customer Care</span>
+            </a>
+            <button type="button" data-copy-text="+91 8460079940" class="copy-quick-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold transition-all">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Care No.</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PERSISTENT FOOTER -->
-  <footer class="bg-forest-950 text-white/70 border-t border-white/10 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <div class="rounded-xl px-3.5 py-1.5 bg-white/35 backdrop-blur-xl border border-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]">
-          <img src="assets/logo.webp" alt="Rhizoma Advance Biotech" class="h-8 w-auto object-contain" />
+  <!-- COMPACT INTERACTIVE BOTANICAL FOOTER -->
+  <footer id="siteFooter" class="rhizoma-footer text-white/80 border-t border-champagne-400/25 py-6 lg:py-7">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
+          <button type="button" data-nav="home" class="rounded-2xl px-3.5 py-1.5 bg-white/95 hover:bg-white shadow-[0_6px_18px_-6px_rgba(0,0,0,0.45)] transition-all hover:scale-[1.03] shrink-0" aria-label="Rhizoma Advance Biotech Home">
+            <img src="assets/logo.webp" alt="Rhizoma Advance Biotech" class="h-9 w-auto object-contain" />
+          </button>
+          <div class="text-xs space-y-0.5">
+            <div class="font-display text-sm font-bold text-white tracking-wide">Better Soil. Better Crops. Better Life.</div>
+            <div class="text-white/75">Junagadh, Gujarat, India</div>
+            <div class="text-champagne-300 font-semibold">Business: +91 9000381005 &bull; Customer Care: +91 8460079940</div>
+          </div>
         </div>
-        <div class="text-xs">
-          <div class="text-white font-semibold">Better Soil. Better Crops. Better Life.</div>
-          <div class="text-white/55 mt-0.5">Junagadh, Gujarat, India &bull; +91 9000381005 &bull; www.Rhizomaab.com</div>
+        <div class="flex items-center gap-3.5">
+          <a href="https://youtube.com/@rhizoma_advance_biotech" target="_blank" rel="noopener noreferrer" aria-label="Rhizoma on YouTube" class="w-12 h-12 rounded-full bg-white/10 hover:bg-champagne-500 text-white hover:text-forest-950 border border-white/20 flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-md">
+            <i data-lucide="youtube" class="w-6 h-6"></i>
+          </a>
+          <a href="https://www.instagram.com/rhizoma_ab" target="_blank" rel="noopener noreferrer" aria-label="Rhizoma on Instagram" class="w-12 h-12 rounded-full bg-white/10 hover:bg-champagne-500 text-white hover:text-forest-950 border border-white/20 flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-md">
+            <i data-lucide="instagram" class="w-6 h-6"></i>
+          </a>
+          <a href="https://www.facebook.com/rhizoma.ab" target="_blank" rel="noopener noreferrer" aria-label="Rhizoma on Facebook" class="w-12 h-12 rounded-full bg-white/10 hover:bg-champagne-500 text-white hover:text-forest-950 border border-white/20 flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-md">
+            <i data-lucide="facebook" class="w-6 h-6"></i>
+          </a>
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium">
-        <button type="button" data-nav="home" class="hover:text-champagne-300 transition-colors">Home</button>
-        <button type="button" data-nav="science" class="hover:text-champagne-300 transition-colors">Our Science</button>
-        <button type="button" data-nav="products" class="hover:text-champagne-300 transition-colors">Solutions</button>
-        <button type="button" data-nav="validation" class="hover:text-champagne-300 transition-colors">Field Proof</button>
-        <button type="button" data-nav="export" class="hover:text-champagne-300 transition-colors">About Us</button>
-        <button type="button" data-nav="contact" class="hover:text-champagne-300 transition-colors">Contact Us</button>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <a href="https://youtube.com/@rhizoma_advance_biotech" target="_blank" rel="noopener noreferrer" aria-label="Rhizoma on YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-champagne-500 text-white hover:text-forest-950 flex items-center justify-center transition-colors">
-          <i data-lucide="youtube" class="w-4 h-4"></i>
-        </a>
-        <a href="https://www.instagram.com/rhizoma_ab" target="_blank" rel="noopener noreferrer" aria-label="Rhizoma on Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-champagne-500 text-white hover:text-forest-950 flex items-center justify-center transition-colors">
-          <i data-lucide="instagram" class="w-4 h-4"></i>
-        </a>
-        <a href="https://www.facebook.com/rhizoma.ab" target="_blank" rel="noopener noreferrer" aria-label="Rhizoma on Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-champagne-500 text-white hover:text-forest-950 flex items-center justify-center transition-colors">
-          <i data-lucide="facebook" class="w-4 h-4"></i>
-        </a>
+      <div class="pt-3.5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-white/60">
+        <div>&copy; 2026 Rhizoma Advance Biotech. All rights reserved. US-Patented Agricultural Biotechnology.</div>
+        <button type="button" data-nav="home" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 text-champagne-300 border border-white/10 transition-all">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </button>
       </div>
     </div>
   </footer>
@@ -3113,6 +3276,16 @@
             <div>
               <div class="font-bold text-sm">Call Us</div>
               <div class="text-xs opacity-80">+91 9000381005</div>
+            </div>
+          </a>
+
+          <a href="tel:+918460079940" class="flex items-center gap-3.5 p-4 rounded-2xl bg-amber-50/70 hover:bg-forest-900 text-forest-950 hover:text-white border border-champagne-400/40 transition-all group">
+            <span class="w-10 h-10 rounded-xl bg-champagne-500 group-hover:bg-white text-forest-950 flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="headset" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <div class="font-bold text-sm">Customer Care</div>
+              <div class="text-xs opacity-80">+91 8460079940</div>
             </div>
           </a>
 
@@ -4322,13 +4495,13 @@
         glideState.rafId = null;
         return;
       }
-      // Silky 60fps critically damped interpolation - never snaps or restarts like discrete button clicks
-      const easePos = 0.12;
-      const easeDim = 0.14;
+      // Crisp responsive 60fps glide with zero conflicting CSS transition
+      const easePos = 0.36;
+      const easeDim = 0.38;
       glideState.curX += (glideState.tgtX - glideState.curX) * easePos;
-      glideState.curY += (glideState.tgtY - glideState.curY) * 0.22;
+      glideState.curY += (glideState.tgtY - glideState.curY) * 0.45;
       glideState.curW += (glideState.tgtW - glideState.curW) * easeDim;
-      glideState.curH += (glideState.tgtH - glideState.curH) * 0.22;
+      glideState.curH += (glideState.tgtH - glideState.curH) * 0.45;
 
       glide.style.width = `${glideState.curW.toFixed(2)}px`;
       glide.style.height = `${glideState.curH.toFixed(2)}px`;
@@ -4403,6 +4576,27 @@
       navGlideSyncRaf = requestAnimationFrame(tick);
     }
 
+    function positionMobileDockPill(pageId, instant = false) {
+      const dock = document.getElementById('mobileDock');
+      const glide = document.getElementById('mobileDockGlidePill');
+      if (!dock || !glide) return;
+      const btn = dock.querySelector(`.dock-item[data-nav="${pageId}"]`);
+      if (!btn || window.innerWidth >= 1024) {
+        glide.style.opacity = '0';
+        return;
+      }
+      if (instant) {
+        glide.style.transition = 'none';
+      }
+      glide.style.width = `${btn.offsetWidth}px`;
+      glide.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+      glide.style.opacity = '1';
+      if (instant) {
+        void glide.offsetWidth;
+        glide.style.transition = '';
+      }
+    }
+
     function setActiveNavHighlight(pageId, instant = false, movePill = true) {
       currentPage = pageId;
       document.querySelectorAll('header .nav-item').forEach(btn => {
@@ -4412,14 +4606,11 @@
       });
       document.querySelectorAll('#mobileDock .dock-item').forEach(btn => {
         const isAct = btn.dataset.nav === pageId;
-        btn.classList.toggle('bg-forest-900', isAct);
-        btn.classList.toggle('text-white', isAct);
-        btn.classList.toggle('shadow-md', isAct);
-        btn.classList.toggle('text-forest-950', !isAct);
-        btn.classList.toggle('opacity-55', !isAct);
+        btn.classList.toggle('dock-active', isAct);
       });
       if (movePill) {
         positionNavGlidePill(instant === true);
+        positionMobileDockPill(pageId, instant === true);
       }
     }
 
@@ -4515,12 +4706,12 @@
         const dw = tgt.w - cur.w;
         const dh = tgt.h - cur.h;
 
-        // Fluid spring-damped water interpolation with subtle liquid velocity stretch
-        cur.vx = cur.vx * 0.68 + dx * 0.14;
-        cur.x += dx * 0.16;
-        cur.y += dy * 0.18;
-        cur.w += dw * 0.16;
-        cur.h += dh * 0.18;
+        // Snappy fluid water interpolation tracking cursor swiftly
+        cur.vx = cur.vx * 0.55 + dx * 0.22;
+        cur.x += dx * 0.36;
+        cur.y += dy * 0.38;
+        cur.w += dw * 0.36;
+        cur.h += dh * 0.38;
 
         const speed = Math.min(Math.abs(dx) * 0.0022, 0.14);
         const scaleX = 1 + speed;
@@ -4569,14 +4760,18 @@
         });
       });
 
-      pill.addEventListener('mouseleave', () => {
+      function hideHoverPill() {
         hoverPill.style.opacity = '0';
         hoverVisible = false;
         if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = null;
         }
-      });
+      }
+
+      pill.addEventListener('mouseleave', hideHoverPill);
+      window.addEventListener('scroll', hideHoverPill, { passive: true });
+      window.addEventListener('blur', hideHoverPill);
     }
 
     function initScrollSpy() {
@@ -5022,7 +5217,7 @@
         return `
         <div class="${orphanClass} rounded-2xl overflow-hidden border border-stone-200 bg-white hover:border-forest-700 transition-all shadow-sm group flex ${isWideMobile ? 'flex-row sm:flex-col' : 'flex-col'}">
           <div class="${isWideMobile ? 'w-2/5 sm:w-full h-auto sm:h-28 min-h-[108px]' : 'h-24 md:h-28'} overflow-hidden bg-forest-950 shrink-0">
-            <img loading="lazy" decoding="async" src="${c.img}" alt="${c.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img loading="eager" decoding="sync" src="${c.img}" alt="${c.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </div>
           <div class="p-3.5 flex-1 flex flex-col justify-between">
             <div class="crop-card-name font-bold text-sm text-forest-950 leading-tight">${c.name}</div>
@@ -5166,20 +5361,13 @@
       const headerPill = document.getElementById('headerPill');
       const fab = document.getElementById('floatingContactBtn');
 
-      // Trigger Dark Farm Field -> Golden Sunrise Brightening on Load + Replay Button
+      // Trigger Dark Farm Field -> Golden Sunrise Brightening on Load
       (function initHeroSunrise() {
         const heroStage = document.getElementById('heroDawnSection');
-        const replayBtn = null;
         if (!heroStage) return;
-        function playSunrise() {
-          heroStage.classList.remove('sunrise-lit');
-          void heroStage.offsetWidth;
-          setTimeout(() => heroStage.classList.add('sunrise-lit'), 180);
-        }
-        playSunrise();
-        if (replayBtn) {
-          replayBtn.addEventListener('click', playSunrise);
-        }
+        heroStage.classList.remove('sunrise-lit');
+        void heroStage.offsetWidth;
+        setTimeout(() => heroStage.classList.add('sunrise-lit'), 180);
       })();
 
       const siteHeader = document.getElementById('siteHeader');
@@ -5200,27 +5388,31 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => positionNavGlidePill(true));
       }
-      window.addEventListener('resize', () => requestAnimationFrame(() => positionNavGlidePill(true)));
-      const leadershipSection = document.getElementById('leadershipSection');
-      const mobileDockEl = document.getElementById('mobileDock');
-      function updateLeadershipFocusNav() {
-        if (!leadershipSection) return;
-        const rect = leadershipSection.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // Hide menu pill (desktop & mobile) when Leadership occupies the main screen
-        const inLeadership = rect.top <= vh * 0.28 && rect.bottom >= vh * 0.32;
-        if (siteHeader) siteHeader.classList.toggle('nav-hidden-focus', inLeadership);
-        if (mobileDockEl) mobileDockEl.classList.toggle('nav-hidden-focus', inLeadership);
-      }
+      window.addEventListener('resize', () => requestAnimationFrame(() => {
+        positionNavGlidePill(true);
+        positionMobileDockPill(currentPage || 'home', true);
+      }));
       window.addEventListener('scroll', updateHeaderMorph, { passive: true });
-      window.addEventListener('scroll', updateLeadershipFocusNav, { passive: true });
-      window.addEventListener('resize', updateLeadershipFocusNav, { passive: true });
       updateHeaderMorph();
-      updateLeadershipFocusNav();
-      window.addEventListener('scroll', () => {
+      function isContactOrFooterVisible() {
+        const contactSec = document.getElementById('page-contact');
+        if (!contactSec) return false;
+        const rect = contactSec.getBoundingClientRect();
+        return rect.top < window.innerHeight * 0.85;
+      }
+      function updateFloatingContactVisibility() {
+        if (!fab) return;
+        const hideForContact = isContactOrFooterVisible();
+        if (hideForContact) {
+          fab.style.transform = 'scale(0.85) translateY(20px)';
+          fab.style.opacity = '0';
+          fab.style.pointerEvents = 'none';
+          return;
+        }
         if (window.innerWidth >= 1024) {
           fab.style.transform = '';
           fab.style.opacity = '1';
+          fab.style.pointerEvents = 'auto';
           return;
         }
         const cur = window.scrollY;
@@ -5234,7 +5426,10 @@
           fab.style.pointerEvents = 'auto';
         }
         lastScrollY = cur;
-      }, { passive: true });
+      }
+      window.addEventListener('scroll', updateFloatingContactVisibility, { passive: true });
+      window.addEventListener('resize', updateFloatingContactVisibility);
+      updateFloatingContactVisibility();
 
 
       // Hybrid Four Foundations: True Scroll-Stop Sequential Reveal (Zero Blank Space) + 1s Hover-Hold
@@ -5395,10 +5590,27 @@
           }
         }, { passive: false });
 
+        // Auto-open Soil Health (Blade 01) once scrolled into view so visitors immediately discover the cards open
+        let autoOpenedOnce = false;
+        if ('IntersectionObserver' in window) {
+          const autoOpenIO = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !autoOpenedOnce && activeIdx === -1) {
+                autoOpenedOnce = true;
+                setTimeout(() => {
+                  if (activeIdx === -1) activateFoundation(0);
+                }, 260);
+              }
+            });
+          }, { threshold: 0.32 });
+          autoOpenIO.observe(stage);
+        }
+
         // Reset unveil state if user scrolls all the way back to top of Home hero
         window.addEventListener('scroll', () => {
           if (window.scrollY < 120 && allUnveiled) {
             allUnveiled = false;
+            autoOpenedOnce = false;
             activateFoundation(-1);
           }
         }, { passive: true });
@@ -5467,7 +5679,64 @@
         });
       });
 
+      // Eagerly preload all crop photos so switching states in Field Validation is instantaneous
+      (function preloadAllCropImages() {
+        const urls = new Set();
+        Object.values(STATE_RESULTS || {}).forEach((st) => {
+          (st.crops || []).forEach((c) => {
+            if (c.img) urls.add(c.img);
+          });
+        });
+        const runPreload = () => {
+          urls.forEach((src) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+          });
+        };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(runPreload, { timeout: 1200 });
+        } else {
+          setTimeout(runPreload, 300);
+        }
+      })();
+
+      // Animate Our Science 4 USP cards' strength meters when scrolled into view
+      (function initUspSciCards() {
+        const cards = document.querySelectorAll('.usp-sci-card');
+        if (!cards.length) return;
+        if (!('IntersectionObserver' in window)) {
+          cards.forEach((c) => c.classList.add('is-inview'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-inview');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+        cards.forEach((c) => io.observe(c));
+      })();
+
+      // Silky GPU-accelerated cursor spotlight on footer (no canvas dots/spots)
+      (function initInteractiveFooterGlow() {
+        const footer = document.getElementById('siteFooter');
+        if (!footer) return;
+        footer.addEventListener('pointermove', (e) => {
+          const r = footer.getBoundingClientRect();
+          footer.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          footer.style.setProperty('--my', `${e.clientY - r.top}px`);
+          footer.classList.add('is-hovered');
+        }, { passive: true });
+        footer.addEventListener('pointerleave', () => {
+          footer.classList.remove('is-hovered');
+        });
+      })();
+
       initScrollSpy();
+      positionMobileDockPill(currentPage || 'home', true);
     });
   </script>
 </body>
