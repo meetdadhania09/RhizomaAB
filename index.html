@@ -1504,7 +1504,7 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 65;
-      padding: 10px 7px;
+      padding: 12px 9px;
       border-radius: 9999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 247, 244, 0.82) 100%);
       backdrop-filter: blur(18px) saturate(160%);
@@ -1513,7 +1513,7 @@
       box-shadow: 0 20px 46px -14px rgba(7, 22, 15, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
     .mdock-divider {
-      width: 24px;
+      width: 28px;
       height: 1px;
       margin: 4px auto;
       background: linear-gradient(90deg, transparent, rgba(169, 132, 48, 0.55), transparent);
@@ -1521,9 +1521,9 @@
     }
     .mdock-v-btn {
       position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1595,9 +1595,9 @@
     }
     .mdock-m-btn {
       position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -3747,7 +3747,7 @@
   <div id="productModal" class="hidden fixed inset-0 z-[60] bg-alabaster text-forest-950 overflow-y-auto">
     <!-- Sticky Top Back Bar + Compact Mobile macOS Product Dock -->
     <div class="sticky top-0 z-20 bg-white/92 backdrop-blur-xl border-b border-stone-200/80 shadow-sm">
-      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:pl-[122px] lg:pr-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:pl-[136px] lg:pr-8 h-14 sm:h-16 flex items-center justify-between gap-4">
         <button id="closeModalBackBtn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200/80 text-forest-950 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
           <i data-lucide="arrow-left" class="w-4 h-4 text-forest-700"></i>
           <span>Back to All Solutions</span>
@@ -3764,10 +3764,10 @@
     </div>
 
     <!-- Laptop Vertical Floating Mac-style Product Dock (follows scroll inside modal) -->
-    <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-1.5" aria-label="Quick product switcher"></nav>
+    <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-2" aria-label="Quick product switcher"></nav>
 
     <!-- Main Full-Page Product Showcase (Widened to 1320px with Dock Clearance) -->
-    <div id="modalContentWrap" class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:pl-[122px] lg:pr-8 py-6 sm:py-10 lg:py-12 space-y-10 sm:space-y-12">
+    <div id="modalContentWrap" class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:pl-[136px] lg:pr-8 py-6 sm:py-10 lg:py-12 space-y-10 sm:space-y-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Studio Pedestal + Interactive Photo Switcher (~45%) -->
         <div class="lg:col-span-5 space-y-3.5">
@@ -5647,7 +5647,7 @@
           const isCur = item.id === activeId;
           return `
             <button type="button" data-dock-product="${item.id}" aria-label="${item.name} (${item.pack})" class="mdock-v-btn ${isCur ? 'is-active' : ''}">
-              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-7 h-7 object-contain pointer-events-none select-none" />
+              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-9 h-9 object-contain pointer-events-none select-none" />
               <span class="mdock-tooltip">${shortName}<span class="mdock-tip-pack">${item.pack}</span></span>
             </button>
           `;
@@ -5675,10 +5675,10 @@
               const r = b.getBoundingClientRect();
               const centerY = r.top + r.height / 2;
               const dist = Math.abs(e.clientY - centerY);
-              const sigma = 68;
+              const sigma = 74;
               const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
-              const scale = 1 + boost * 0.62;
-              const shiftX = boost * 9;
+              const scale = 1 + boost * 0.45;
+              const shiftX = boost * 8;
               b.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
               b.style.zIndex = boost > 0.35 ? '20' : '';
             });
@@ -5693,7 +5693,7 @@
           const isCur = item.id === activeId;
           return `
             <button type="button" data-dock-product="${item.id}" aria-label="${item.name}" class="mdock-m-btn ${isCur ? 'is-active' : ''}">
-              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-7 h-7 object-contain pointer-events-none select-none" />
+              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-8 h-8 object-contain pointer-events-none select-none" />
             </button>
           `;
         }).join('');
