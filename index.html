@@ -461,13 +461,14 @@
     }
 
     .morph-orb {
-      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-      animation: morphFloat 11s ease-in-out infinite;
+      border-radius: 50%;
+      will-change: transform;
+      animation: morphFloat 14s ease-in-out infinite;
     }
     @keyframes morphFloat {
-      0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(0, 0) scale(1); }
-      33% { border-radius: 65% 35% 45% 55% / 55% 65% 35% 45%; transform: translate(14px, -10px) scale(1.05); }
-      66% { border-radius: 35% 65% 55% 45% / 60% 35% 65% 40%; transform: translate(-10px, 12px) scale(0.96); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(14px, -10px, 0) scale(1.06); }
+      66% { transform: translate3d(-10px, 12px, 0) scale(0.95); }
     }
 
     /* Desktop Symmetrical Split Nav */
@@ -883,11 +884,39 @@
       border: none;
       padding: 0.35rem 0.35rem 0.25rem;
       cursor: pointer;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.35s ease,
-                  filter 0.38s ease;
       z-index: 10;
       outline: none;
+      opacity: 1;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Inner visual wrapper lifts smoothly while keeping the button hit-box stationary (no hover flicker) */
+    .group-pack-lift {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transform: translate3d(0, 0, 0) scale(1);
+      transform-origin: bottom center;
+      will-change: transform;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .group-pack-lift::before {
+      content: '';
+      position: absolute;
+      inset: 2% -26% -4% -26%;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(235, 210, 150, 0.38) 0%, rgba(235, 210, 150, 0.14) 44%, transparent 72%);
+      opacity: 0;
+      transform: scale(0.84);
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .homegrow-pack .group-pack-lift::before {
+      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.36) 0%, rgba(16, 185, 129, 0.14) 44%, transparent 72%);
     }
     /* Geonex Natural-Width Studio Lineup (Tight even gaps, Soil Power full King size & 100% grounded on floor shadow) */
     @media (min-width: 1024px) {
@@ -897,37 +926,15 @@
         align-items: flex-end;
         justify-content: center;
         gap: 1.15rem;
-        padding: 2.6rem 1.5rem 2.3rem;
+        padding: 3.1rem 1.75rem 2.35rem;
       }
-      #geonexGroupShelf .geonex-pack,
-      #geonexGroupShelf .geonex-pack.depth-king,
-      #geonexGroupShelf .geonex-pack.depth-inner,
-      #geonexGroupShelf .geonex-pack.depth-mid,
-      #geonexGroupShelf .geonex-pack.depth-outer {
+      #geonexGroupShelf .geonex-pack {
         flex: 0 0 auto;
         width: auto;
         margin: 0;
-        transform: translateY(0);
-        z-index: 10;
-        filter: none;
-        transition:
-          transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-          filter 0.38s ease;
       }
       #geonexGroupShelf .geonex-pack.depth-king {
         z-index: 18;
-      }
-      #geonexGroupShelf .geonex-pack:hover,
-      #geonexGroupShelf .geonex-pack.is-spotlight {
-        transform: translateY(-10px) scale(1.06);
-        z-index: 30;
-        filter: brightness(1.05);
-      }
-      #homeGrowGroupShelf .group-pack-btn:hover,
-      #homeGrowGroupShelf .group-pack-btn.is-spotlight {
-        transform: translateY(-10px) scale(1.06);
-        z-index: 30;
-        filter: brightness(1.05);
       }
       #geonexGroupShelf .group-pack-img {
         max-width: none;
@@ -938,41 +945,39 @@
       display: block;
       object-fit: contain;
       object-position: bottom center;
-      filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.65));
-      transition: filter 0.38s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.62));
       pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
     .depth-king .group-pack-img {
-      filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 28px rgba(235, 210, 150, 0.22));
+      filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.72));
     }
     .homegrow-pack .group-pack-img {
-      filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.66));
     }
-    /* Realistic Grounded Elliptical Studio Floor Contact Shadow */
+    /* Realistic Grounded Elliptical Studio Floor Contact Shadow (soft gradient, zero runtime blur cost) */
     .pack-floor-shadow {
       width: 78%;
-      height: 14px;
+      height: 16px;
       margin-top: -6px;
       border-radius: 9999px;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 78%);
-      filter: blur(3px);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.34) 48%, transparent 74%);
       pointer-events: none;
-      transition: transform 0.4s ease, opacity 0.4s ease;
+      transform: translate3d(0, 0, 0) scaleX(1);
+      opacity: 0.95;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
     .depth-king .pack-floor-shadow {
       width: 88%;
       height: 18px;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 80%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.42) 50%, transparent 76%);
     }
     .homegrow-pack .pack-floor-shadow {
       width: 82%;
       height: 16px;
       margin-top: -5px;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.4) 55%, transparent 80%);
-    }
-    .group-pack-btn:hover .pack-floor-shadow {
-      transform: scaleX(0.9);
-      opacity: 0.75;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.36) 50%, transparent 76%);
     }
     .pack-tier-tag {
       margin-bottom: 0.45rem;
@@ -1003,31 +1008,68 @@
         flex-shrink: 0;
       }
     }
-    /* When any pack in a group is hovered, gently dim siblings and spotlight the hovered pack */
+    /* Smooth GPU-composited hover pop-out & sibling dimming (works on all desktop/hybrid devices) */
     .product-group-shelf.has-hover .group-pack-btn {
-      opacity: 0.56;
-      transform: scale(0.95);
+      opacity: 0.48;
     }
-    .product-group-shelf.has-hover .group-pack-btn.is-spotlight {
+    .product-group-shelf.has-hover .group-pack-btn .group-pack-lift {
+      transform: translate3d(0, 0, 0) scale(0.94);
+    }
+    .product-group-shelf.has-hover .group-pack-btn.is-spotlight,
+    .product-group-shelf .group-pack-btn:hover,
+    .group-pack-btn:focus-visible {
       opacity: 1;
       z-index: 30;
-      transform: translateY(-18px) scale(1.18);
     }
-    .group-pack-btn.is-spotlight .group-pack-img {
-      filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 22px rgba(235, 210, 150, 0.35));
+    .product-group-shelf.has-hover .group-pack-btn.is-spotlight .group-pack-lift,
+    .product-group-shelf .group-pack-btn:hover .group-pack-lift,
+    .group-pack-btn:focus-visible .group-pack-lift {
+      transform: translate3d(0, -18px, 0) scale(1.16);
+    }
+    .product-group-shelf.has-hover .group-pack-btn.is-spotlight .group-pack-lift::before,
+    .product-group-shelf .group-pack-btn:hover .group-pack-lift::before,
+    .group-pack-btn:focus-visible .group-pack-lift::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .product-group-shelf.has-hover .group-pack-btn.is-spotlight .pack-floor-shadow,
+    .product-group-shelf .group-pack-btn:hover .pack-floor-shadow,
+    .group-pack-btn:focus-visible .pack-floor-shadow {
+      transform: translate3d(0, 0, 0) scaleX(0.82);
+      opacity: 0.6;
+    }
+    @media (max-width: 767px) {
+      .product-group-shelf.has-hover .group-pack-btn {
+        opacity: 1;
+      }
+      .product-group-shelf.has-hover .group-pack-btn .group-pack-lift,
+      .product-group-shelf .group-pack-btn:hover .group-pack-lift {
+        transform: none;
+      }
+      .product-group-shelf .group-pack-btn:hover .group-pack-lift::before {
+        opacity: 0;
+      }
     }
     .group-pack-dot {
       margin-top: 10px;
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.25);
-      transition: all 0.35s ease;
-    }
-    .group-pack-btn.is-spotlight .group-pack-dot {
       width: 20px;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.28);
+      transform: scaleX(0.32);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+    }
+    .group-pack-btn.is-spotlight .group-pack-dot,
+    .group-pack-btn:focus-visible .group-pack-dot {
+      transform: scaleX(1);
       background: #ebd296;
-      box-shadow: 0 0 12px rgba(235, 210, 150, 0.85);
+    }
+    .homegrow-pack.is-spotlight .group-pack-dot,
+    .homegrow-pack:focus-visible .group-pack-dot {
+      background: #6ee7b7;
+    }
+    .spotlight-bar-copy {
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
 
@@ -1504,13 +1546,13 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 65;
-      padding: 12px 9px;
-      border-radius: 9999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 247, 244, 0.82) 100%);
+      padding: 14px 11px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(242, 247, 244, 0.85) 100%);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(13, 38, 26, 0.12);
-      box-shadow: 0 20px 46px -14px rgba(7, 22, 15, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(13, 38, 26, 0.14);
+      box-shadow: 0 22px 50px -14px rgba(7, 22, 15, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
     .mdock-divider {
       width: 28px;
@@ -1521,38 +1563,56 @@
     }
     .mdock-v-btn {
       position: relative;
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
+      width: 68px;
+      height: 68px;
+      padding: 2px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(13, 38, 26, 0.1);
-      box-shadow: 0 4px 10px -4px rgba(7, 22, 15, 0.18);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       transform-origin: left center;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease,
-                  background 0.2s ease;
+                  filter 0.2s ease,
+                  opacity 0.2s ease;
       will-change: transform;
       cursor: pointer;
     }
+    .mdock-v-btn img {
+      filter: drop-shadow(0 6px 10px rgba(7, 22, 15, 0.24));
+      transition: filter 0.2s ease;
+    }
+    .mdock-v-btn:not(.is-active) {
+      opacity: 0.88;
+    }
+    .mdock-v-btn:hover {
+      opacity: 1;
+    }
     .mdock-v-btn.is-active {
-      background: linear-gradient(135deg, #ecfdf5 0%, #fef9ea 100%);
-      border-color: #c8a045;
-      box-shadow: 0 0 0 2px rgba(200, 160, 69, 0.35), 0 8px 18px -6px rgba(13, 38, 26, 0.32);
+      opacity: 1;
+      background: radial-gradient(circle, rgba(200, 160, 69, 0.26) 0%, rgba(16, 185, 129, 0.10) 58%, transparent 78%);
+    }
+    .mdock-v-btn.is-active img {
+      filter: drop-shadow(0 8px 14px rgba(13, 38, 26, 0.36));
     }
     .mdock-v-btn.is-active::before {
       content: '';
       position: absolute;
-      left: -6px;
+      left: -8px;
       top: 50%;
       width: 4px;
-      height: 14px;
+      height: 24px;
       border-radius: 9999px;
       transform: translateY(-50%);
-      background: linear-gradient(180deg, #0d261a 0%, #1b4d33 100%);
+      background: linear-gradient(180deg, #c8a045 0%, #0d261a 100%);
+      box-shadow: 0 0 8px rgba(200, 160, 69, 0.55);
+    }
+    @media (max-height: 680px) {
+      #modalDesktopDock { padding: 10px 8px; gap: 6px; }
+      .mdock-v-btn { width: 54px; height: 54px; }
+      .mdock-v-btn img { width: 50px; height: 50px; }
     }
     .mdock-tooltip {
       position: absolute;
@@ -1562,13 +1622,13 @@
       opacity: 0;
       pointer-events: none;
       white-space: nowrap;
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 9999px;
       background: #0d261a;
       color: #ffffff;
       border: 1px solid rgba(235, 210, 150, 0.45);
       box-shadow: 0 10px 24px -8px rgba(7, 22, 15, 0.48);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.2;
       transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1595,26 +1655,40 @@
     }
     .mdock-m-btn {
       position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 54px;
+      height: 54px;
+      padding: 2px;
+      border-radius: 14px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
-      border: 1px solid rgba(13, 38, 26, 0.12);
-      box-shadow: 0 2px 6px -2px rgba(7, 22, 15, 0.12);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      opacity: 0.85;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease,
-                  background 0.2s ease;
+                  opacity 0.2s ease,
+                  filter 0.2s ease;
+    }
+    .mdock-m-btn img {
+      filter: drop-shadow(0 4px 6px rgba(7, 22, 15, 0.22));
     }
     .mdock-m-btn.is-active {
-      transform: scale(1.12);
-      background: linear-gradient(135deg, #ecfdf5 0%, #fef9ea 100%);
-      border-color: #c8a045;
-      box-shadow: 0 0 0 2px rgba(200, 160, 69, 0.32), 0 6px 14px -4px rgba(13, 38, 26, 0.28);
+      transform: scale(1.14);
+      opacity: 1;
+      background: radial-gradient(circle, rgba(200, 160, 69, 0.26) 0%, transparent 72%);
+    }
+    .mdock-m-btn.is-active::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 50%;
+      width: 18px;
+      height: 3px;
+      border-radius: 9999px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #c8a045 0%, #0d261a 100%);
     }
     .mdock-m-btn:active {
       transform: scale(1.18);
@@ -2597,7 +2671,7 @@
             <div id="geonexGroupShelf" class="product-group-shelf" aria-label="Geonex product family group photo"></div>
 
             <!-- Live Cursor Spotlight Info Bar for Geonex -->
-            <div id="geonexSpotlightBar" class="relative z-10 mx-4 sm:mx-6 mb-5 p-4 sm:p-5 rounded-2xl bg-[#040d08]/90 backdrop-blur-md border border-champagne-400/25 min-h-[104px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+            <div id="geonexSpotlightBar" class="relative z-10 mx-4 sm:mx-6 mb-5 p-4 sm:p-5 rounded-2xl bg-[#040d08]/95 border border-champagne-400/25 min-h-[126px] sm:h-[116px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors duration-200">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-400">Interactive Family Portrait</div>
                 <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5"><span class="hidden md:inline">Hover over any Geonex product above</span><span class="md:hidden">Tap any Geonex pack above</span></div>
@@ -2624,7 +2698,7 @@
             <div id="homeGrowGroupShelf" class="product-group-shelf" aria-label="Home Grow 3-stage product family group photo"></div>
 
             <!-- Live Cursor Spotlight Info Bar for Home Grow -->
-            <div id="homeGrowSpotlightBar" class="relative z-10 mx-4 sm:mx-6 mb-5 p-4 sm:p-5 rounded-2xl bg-[#040d08]/90 backdrop-blur-md border border-emerald-400/30 min-h-[104px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+            <div id="homeGrowSpotlightBar" class="relative z-10 mx-4 sm:mx-6 mb-5 p-4 sm:p-5 rounded-2xl bg-[#040d08]/95 border border-emerald-400/30 min-h-[126px] sm:h-[116px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors duration-200">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Growing Healthy Food For Your Family</div>
                 <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5"><span class="hidden md:inline">Hover over Stage 1, 2, or 3 above</span><span class="md:hidden">Tap Stage 1, 2, or 3 above</span></div>
@@ -3752,7 +3826,7 @@
   <div id="productModal" class="hidden fixed inset-0 z-[60] bg-alabaster text-forest-950 overflow-y-auto">
     <!-- Sticky Top Back Bar + Compact Mobile macOS Product Dock -->
     <div class="sticky top-0 z-20 bg-white/92 backdrop-blur-xl border-b border-stone-200/80 shadow-sm">
-      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:pl-[136px] lg:pr-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:pl-[156px] lg:pr-8 h-14 sm:h-16 flex items-center justify-between gap-4">
         <button id="closeModalBackBtn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200/80 text-forest-950 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all">
           <i data-lucide="arrow-left" class="w-4 h-4 text-forest-700"></i>
           <span>Back to All Solutions</span>
@@ -3769,10 +3843,10 @@
     </div>
 
     <!-- Laptop Vertical Floating Mac-style Product Dock (follows scroll inside modal) -->
-    <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-2" aria-label="Quick product switcher"></nav>
+    <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-2.5" aria-label="Quick product switcher"></nav>
 
-    <!-- Main Full-Page Product Showcase (Widened to 1320px with Dock Clearance) -->
-    <div id="modalContentWrap" class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:pl-[136px] lg:pr-8 py-6 sm:py-10 lg:py-12 space-y-10 sm:space-y-12">
+    <!-- Main Full-Page Product Showcase (Widened to 1380px with Generous Dock Clearance) -->
+    <div id="modalContentWrap" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:pl-[156px] lg:pr-8 py-6 sm:py-10 lg:py-12 space-y-10 sm:space-y-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Studio Pedestal + Interactive Photo Switcher (~45%) -->
         <div class="lg:col-span-5 space-y-3.5">
@@ -5417,8 +5491,23 @@
           .filter(Boolean);
       }
 
+      // Intrinsic WebP dimensions reserve exact slot width before decode so scrolling never shifts bottles
+      const PACK_DIMS = {
+        'bio-power':       [350, 520],
+        'bio-booster':     [195, 520],
+        'grow-gold':       [195, 520],
+        'bio-potash-bag':  [313, 520],
+        'bio-potash-liq':  [195, 520],
+        'mycorrhiza':      [327, 520],
+        'growth-promotor': [195, 520],
+        'hg-stage-1':      [440, 639],
+        'hg-stage-2':      [246, 643],
+        'hg-stage-3':      [230, 637]
+      };
+
       shelf.innerHTML = orderedEntries.map((entry, idx) => {
         const { p, tier, hClass, tag, tagClass } = entry;
+        const [iw, ih] = PACK_DIMS[p.id] || [260, 520];
         const label = p.stage
           ? `${p.stage} &bull; ${p.name.replace('Home Grow ', '')}`
           : p.name.replace('Geonex ', '');
@@ -5433,11 +5522,13 @@
             class="group-pack-btn ${isHomeGrow ? 'homegrow-pack' : 'geonex-pack'} ${tier}"
             data-group-product="${p.id}"
             aria-label="${p.name} - ${p.solves}">
-            ${tagHTML}
-            <img loading="lazy" decoding="async" src="${p.image}" alt="${p.name}" class="group-pack-img ${hClass}" />
+            <span class="group-pack-lift">
+              ${tagHTML}
+              <img loading="eager" decoding="async" width="${iw}" height="${ih}" src="${p.image}" alt="${p.name}" class="group-pack-img ${hClass}" />
+            </span>
             <span class="pack-floor-shadow" aria-hidden="true"></span>
             <span class="mt-2.5 text-[11px] font-semibold ${tier === 'depth-king' ? 'text-champagne-300 font-bold' : 'text-white/80'} tracking-wide whitespace-nowrap">${label}</span>
-            <span class="group-pack-dot"></span>
+            <span class="group-pack-dot" aria-hidden="true"></span>
           </button>
           ${arrowHTML}
         `;
@@ -5448,33 +5539,76 @@
       const accentText = isHomeGrow ? 'text-emerald-300' : 'text-champagne-300';
       const pillBg = isHomeGrow ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35' : 'bg-champagne-500/20 text-champagne-300 border-champagne-400/35';
 
-      function spotlightProduct(p, btn) {
-        shelf.classList.add('has-hover');
-        shelf.querySelectorAll('.group-pack-btn').forEach(el => el.classList.toggle('is-spotlight', el === btn));
-        bar.innerHTML = `
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-display text-base sm:text-lg font-extrabold text-white">${p.name}</span>
-              <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${pillBg}">${p.stage ? p.stage + ' &bull; ' : ''}${p.pack}</span>
-            </div>
-            <div class="text-xs font-semibold ${accentText} mt-1">${p.solves}</div>
-            <p class="text-[11px] text-white/75 mt-0.5 line-clamp-2">${p.shortDesc}</p>
+      // Build persistent spotlight bar nodes once so hovering never rebuilds DOM or rescans Lucide icons
+      const defaultWrap = document.createElement('div');
+      defaultWrap.className = 'spotlight-bar-copy flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full';
+      defaultWrap.innerHTML = defaultBarHTML;
+
+      const activeWrap = document.createElement('div');
+      activeWrap.className = 'spotlight-bar-copy hidden flex-col sm:flex-row sm:items-center justify-between gap-3 w-full';
+      activeWrap.innerHTML = `
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-sp-name class="font-display text-base sm:text-lg font-extrabold text-white"></span>
+            <span data-sp-pill class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${pillBg}"></span>
           </div>
-          <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-white">
-            <span>Click for Details</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5 ${accentText}"></i>
-          </span>
-        `;
-        if (window.lucide) lucide.createIcons();
+          <div data-sp-solves class="text-xs font-semibold ${accentText} mt-0.5 truncate"></div>
+          <p data-sp-desc class="text-[11px] text-white/75 mt-0.5 line-clamp-1 sm:line-clamp-2"></p>
+        </div>
+        <span class="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-white">
+          <span>Click for Details</span>
+          <svg class="w-3.5 h-3.5 ${accentText}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </span>
+      `;
+      bar.innerHTML = '';
+      bar.appendChild(defaultWrap);
+      bar.appendChild(activeWrap);
+      if (window.lucide) lucide.createIcons();
+
+      const spName = activeWrap.querySelector('[data-sp-name]');
+      const spPill = activeWrap.querySelector('[data-sp-pill]');
+      const spSolves = activeWrap.querySelector('[data-sp-solves]');
+      const spDesc = activeWrap.querySelector('[data-sp-desc]');
+      const allBtns = Array.from(shelf.querySelectorAll('.group-pack-btn'));
+      let activeBtn = null;
+      let leaveTimer = null;
+
+      function spotlightProduct(p, btn) {
+        if (leaveTimer) {
+          clearTimeout(leaveTimer);
+          leaveTimer = null;
+        }
+        if (activeBtn === btn) return;
+        activeBtn = btn;
+        shelf.classList.add('has-hover');
+        for (let i = 0; i < allBtns.length; i++) {
+          allBtns[i].classList.toggle('is-spotlight', allBtns[i] === btn);
+        }
+        spName.textContent = p.name;
+        spPill.textContent = (p.stage ? p.stage + ' \u2022 ' : '') + p.pack;
+        spSolves.textContent = p.solves;
+        spDesc.textContent = p.shortDesc;
+        defaultWrap.classList.add('hidden');
+        activeWrap.classList.remove('hidden');
+        activeWrap.classList.add('flex');
       }
 
       function clearSpotlight() {
-        shelf.classList.remove('has-hover');
-        shelf.querySelectorAll('.group-pack-btn').forEach(el => el.classList.remove('is-spotlight'));
-        bar.innerHTML = defaultBarHTML;
-        if (window.lucide) lucide.createIcons();
+        if (leaveTimer) clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(() => {
+          activeBtn = null;
+          shelf.classList.remove('has-hover');
+          for (let i = 0; i < allBtns.length; i++) {
+            allBtns[i].classList.remove('is-spotlight');
+          }
+          activeWrap.classList.add('hidden');
+          activeWrap.classList.remove('flex');
+          defaultWrap.classList.remove('hidden');
+          leaveTimer = null;
+        }, 55);
       }
 
-      shelf.querySelectorAll('[data-group-product]').forEach(btn => {
+      allBtns.forEach(btn => {
         const prod = list.find(item => item.id === btn.dataset.groupProduct);
         if (!prod) return;
         btn.addEventListener('mouseenter', () => spotlightProduct(prod, btn));
@@ -5652,7 +5786,7 @@
           const isCur = item.id === activeId;
           return `
             <button type="button" data-dock-product="${item.id}" aria-label="${item.name} (${item.pack})" class="mdock-v-btn ${isCur ? 'is-active' : ''}">
-              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-9 h-9 object-contain pointer-events-none select-none" />
+              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-full h-full object-contain pointer-events-none select-none" />
               <span class="mdock-tooltip">${shortName}<span class="mdock-tip-pack">${item.pack}</span></span>
             </button>
           `;
@@ -5680,9 +5814,9 @@
               const r = b.getBoundingClientRect();
               const centerY = r.top + r.height / 2;
               const dist = Math.abs(e.clientY - centerY);
-              const sigma = 74;
+              const sigma = 82;
               const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
-              const scale = 1 + boost * 0.45;
+              const scale = 1 + boost * 0.34;
               const shiftX = boost * 8;
               b.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
               b.style.zIndex = boost > 0.35 ? '20' : '';
@@ -5698,7 +5832,7 @@
           const isCur = item.id === activeId;
           return `
             <button type="button" data-dock-product="${item.id}" aria-label="${item.name}" class="mdock-m-btn ${isCur ? 'is-active' : ''}">
-              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-8 h-8 object-contain pointer-events-none select-none" />
+              <img loading="eager" decoding="async" src="${item.image}" alt="${item.name}" class="w-full h-full object-contain pointer-events-none select-none" />
             </button>
           `;
         }).join('');
