@@ -1718,9 +1718,9 @@
     <div class="relative max-w-[92rem] mx-auto px-4 sm:px-7 h-[58px] sm:h-[68px] flex items-center justify-between lg:justify-center">
       <!-- Separate Big Rhizoma Logo Anchored in Top-Left Corner -->
       <div class="lg:absolute lg:left-7 lg:top-1/2 lg:-translate-y-1/2 pointer-events-auto">
-        <button id="brandCornerLogo" type="button" data-nav="home" class="focus:outline-none" aria-label="Rhizoma Advance Biotech Home">
+        <a id="brandCornerLogo" href="/" data-nav="home" class="focus:outline-none inline-flex items-center no-underline" aria-label="Rhizoma Advance Biotech Home">
           <img src="assets/logo.webp" alt="Rhizoma Advance Biotech" class="corner-logo-img object-contain" />
-        </button>
+        </a>
       </div>
 
       <!-- Separate Ultra-Slim Floating Navigation Pill (Desktop) -->
@@ -1731,12 +1731,12 @@
           <canvas id="headerSoilCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
         </div>
         <nav class="relative z-10 flex items-center gap-1" aria-label="Primary Navigation">
-          <button type="button" data-nav="home" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full">Home</button>
-          <button type="button" data-nav="science" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full">Our Science</button>
-          <button type="button" data-nav="products" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full">Solutions</button>
-          <button type="button" data-nav="validation" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full">Field Results</button>
-          <button type="button" data-nav="export" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full">About Us</button>
-          <button type="button" data-nav="contact" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full">Contact Us</button>
+          <a href="/" data-nav="home" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full no-underline">Home</a>
+          <a href="/science/" data-nav="science" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full no-underline">Our Science</a>
+          <a href="/solutions/" data-nav="products" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full no-underline">Solutions</a>
+          <a href="/field-results/" data-nav="validation" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full no-underline">Field Results</a>
+          <a href="/about/" data-nav="export" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full no-underline">About Us</a>
+          <a href="/contact/" data-nav="contact" class="nav-item whitespace-nowrap px-4 py-1.5 text-[13px] font-semibold tracking-wide rounded-full no-underline">Contact Us</a>
         </nav>
       </div>
     </div>
@@ -1745,24 +1745,24 @@
   <!-- MATCHING AIRY FROSTED-CRYSTAL 6-ICON MOBILE BOTTOM PILL DOCK -->
   <nav id="mobileDock" class="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-full px-1.5 py-1.5 grid grid-cols-6 gap-0.5 overflow-hidden" aria-label="Mobile Navigation">
     <div id="mobileDockGlidePill" aria-hidden="true"></div>
-    <button type="button" data-nav="home" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
+    <a href="/" data-nav="home" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold no-underline">
       <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i><span>Home</span>
-    </button>
-    <button type="button" data-nav="science" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
+    </a>
+    <a href="/science/" data-nav="science" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold no-underline">
       <i data-lucide="dna" class="w-4 h-4 mb-0.5"></i><span>Science</span>
-    </button>
-    <button type="button" data-nav="products" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
+    </a>
+    <a href="/solutions/" data-nav="products" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold no-underline">
       <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i><span>Solutions</span>
-    </button>
-    <button type="button" data-nav="validation" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
+    </a>
+    <a href="/field-results/" data-nav="validation" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold no-underline">
       <i data-lucide="sprout" class="w-4 h-4 mb-0.5"></i><span>Results</span>
-    </button>
-    <button type="button" data-nav="export" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
+    </a>
+    <a href="/about/" data-nav="export" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold no-underline">
       <i data-lucide="users" class="w-4 h-4 mb-0.5"></i><span>About</span>
-    </button>
-    <button type="button" data-nav="contact" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold">
+    </a>
+    <a href="/contact/" data-nav="contact" class="dock-item flex flex-col items-center justify-center py-2 text-[9.5px] font-semibold no-underline">
       <i data-lucide="phone-call" class="w-4 h-4 mb-0.5"></i><span>Contact</span>
-    </button>
+    </a>
   </nav>
 
   <!-- FLOATING RIGHT CONTACT BUBBLE -->
@@ -1819,9 +1819,9 @@
             </p>
 
             <div class="hero-cta-row flex flex-wrap items-center gap-2.5 sm:gap-3.5">
-              <button type="button" data-nav="products" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-champagne-500 hover:bg-champagne-400 text-forest-950 font-bold text-xs uppercase tracking-widest transition-all shadow-lg hover:-translate-y-0.5">
+              <a href="/solutions/" data-nav="products" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-champagne-500 hover:bg-champagne-400 text-forest-950 font-bold text-xs uppercase tracking-widest transition-all shadow-lg hover:-translate-y-0.5 no-underline">
                 <span>Explore Our Solutions</span>
-              </button>
+              </a>
               <a href="#homeCrisisSection" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-forest-950/65 hover:bg-forest-950/85 text-white border border-white/35 backdrop-blur-md font-semibold text-xs uppercase tracking-widest transition-all">
                 <span>See The Crisis We Solve</span>
                 <i data-lucide="arrow-down" class="w-4 h-4"></i>
@@ -3677,21 +3677,28 @@
             <form id="contactWaForm" class="space-y-3 mt-5" novalidate>
               <div>
                 <label for="cwFullName" class="block text-xs font-semibold text-white/90 mb-1">Full Name <span class="text-champagne-300">*</span></label>
-                <input id="cwFullName" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400" />
+                <input id="cwFullName" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name" aria-describedby="cwFullNameErr" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400 transition-colors" />
+                <p id="cwFullNameErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-amber-300"></p>
               </div>
               <div>
                 <label for="cwCompany" class="block text-xs font-semibold text-white/90 mb-1">Company / Organization</label>
-                <input id="cwCompany" type="text" placeholder="Enter company name (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400" />
+                <input id="cwCompany" type="text" minlength="2" maxlength="100" autocomplete="organization" placeholder="Enter company name (optional)" aria-describedby="cwCompanyErr" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400 transition-colors" />
+                <p id="cwCompanyErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-amber-300"></p>
               </div>
               <div>
                 <label for="cwLocation" class="block text-xs font-semibold text-white/90 mb-1">City, State / Country <span class="text-champagne-300">*</span></label>
-                <input id="cwLocation" type="text" required placeholder="e.g., Junagadh, Gujarat, India" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400" />
+                <input id="cwLocation" type="text" required minlength="2" maxlength="120" autocomplete="address-level2" placeholder="e.g., Junagadh, Gujarat, India" aria-describedby="cwLocationErr" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400 transition-colors" />
+                <p id="cwLocationErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-amber-300"></p>
               </div>
               <div>
-                <label for="cwRequirement" class="block text-xs font-semibold text-white/90 mb-1">Brief Requirement <span class="text-champagne-300">*</span></label>
-                <textarea id="cwRequirement" rows="3" required placeholder="Describe your requirement or bulk specifications..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400 resize-none"></textarea>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="cwRequirement" class="block text-xs font-semibold text-white/90">Brief Requirement <span class="text-champagne-300">*</span></label>
+                  <span id="cwRequirementCount" class="text-[10px] font-medium text-white/60">0 / 600</span>
+                </div>
+                <textarea id="cwRequirement" rows="3" required minlength="10" maxlength="600" placeholder="Describe your requirement or bulk specifications..." aria-describedby="cwRequirementErr" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f6f2] text-forest-950 placeholder-stone-400 text-sm border border-transparent focus:outline-none focus:ring-2 focus:ring-champagne-400 resize-none transition-colors"></textarea>
+                <p id="cwRequirementErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-amber-300"></p>
               </div>
-              <p id="cwFormError" class="hidden text-xs font-semibold text-amber-300"></p>
+              <p id="cwFormError" role="alert" class="hidden text-xs font-semibold text-amber-300"></p>
               <button type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-sm transition-all shadow-lg hover:-translate-y-0.5">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Send Inquiry on WhatsApp</span>
@@ -3708,9 +3715,9 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
         <div class="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
-          <button type="button" data-nav="home" class="rounded-2xl px-3.5 py-1.5 bg-white/95 hover:bg-white shadow-[0_6px_18px_-6px_rgba(0,0,0,0.45)] transition-all hover:scale-[1.03] shrink-0" aria-label="Rhizoma Advance Biotech Home">
+          <a href="/" data-nav="home" class="rounded-2xl px-3.5 py-1.5 bg-white/95 hover:bg-white shadow-[0_6px_18px_-6px_rgba(0,0,0,0.45)] transition-all hover:scale-[1.03] shrink-0 inline-flex items-center no-underline" aria-label="Rhizoma Advance Biotech Home">
             <img src="assets/logo.webp" alt="Rhizoma Advance Biotech" class="h-9 w-auto object-contain" />
-          </button>
+          </a>
           <div class="text-xs space-y-0.5">
             <div class="font-display text-sm font-bold text-white tracking-wide">Better Soil. Better Crops. Better Life.</div>
             <div class="text-white/75">Junagadh, Gujarat, India</div>
@@ -3731,9 +3738,17 @@
           </a>
         </div>
       </div>
+      <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-[11px] font-semibold text-white/70 pt-1">
+        <a href="/" class="hover:text-champagne-300 transition-colors">Home</a>
+        <a href="/science/" class="hover:text-champagne-300 transition-colors">Our Science</a>
+        <a href="/solutions/" class="hover:text-champagne-300 transition-colors">Solutions</a>
+        <a href="/field-results/" class="hover:text-champagne-300 transition-colors">Field Results</a>
+        <a href="/about/" class="hover:text-champagne-300 transition-colors">About Us</a>
+        <a href="/contact/" class="hover:text-champagne-300 transition-colors">Contact Us</a>
+      </nav>
       <div class="pt-3.5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-white/60">
         <div>&copy; 2026 Rhizoma Advance Biotech. All rights reserved. US-Patented Agricultural Biotechnology.</div>
-        <button type="button" data-nav="home" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 text-champagne-300 border border-white/10 transition-all">
+        <button type="button" data-scroll-top="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 text-champagne-300 border border-white/10 transition-all">
           <span>Back to top</span>
           <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
         </button>
@@ -3838,9 +3853,15 @@
           <span>Back to All Solutions</span>
         </button>
         <span id="modalCategoryBadge" class="hidden sm:inline-flex px-3.5 py-1 rounded-full bg-champagne-100 border border-champagne-400/50 text-champagne-600 text-[11px] font-bold uppercase tracking-wider">Category</span>
-        <button id="closeModalBtn" type="button" class="p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-forest-950 transition-colors" aria-label="Close product page">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <a id="modalFullPageLink" href="/solutions/" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10.5px] font-bold uppercase tracking-wider transition-colors no-underline">
+            <span>Full Page</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+          <button id="closeModalBtn" type="button" class="p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-forest-950 transition-colors" aria-label="Close product page">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
       <!-- Compact Mobile Horizontal Mac-style Product Dock (hidden on laptop) -->
       <div id="modalMobileDockWrap" class="lg:hidden border-t border-stone-200/60 bg-white/80 px-2.5 py-1.5">
@@ -3984,17 +4005,26 @@
         </div>
         <div>
           <label for="orderFullName" class="block text-xs font-semibold text-forest-950 mb-1">Full Name <span class="text-red-600">*</span></label>
-          <input id="orderFullName" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          <input id="orderFullName" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name" aria-describedby="orderFullNameErr" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 transition-colors" />
+          <p id="orderFullNameErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
         <div>
-          <label for="orderQuantity" class="block text-xs font-semibold text-forest-950 mb-1">Quantity <span class="text-red-600">*</span></label>
-          <input id="orderQuantity" type="text" required placeholder="e.g., 10 Bags / 5 Bottles" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          <label for="orderQuantity" class="block text-xs font-semibold text-forest-950 mb-1">Quantity <span class="text-red-600">*</span> <span class="font-normal text-stone-500">(numbers only)</span></label>
+          <div class="relative">
+            <input id="orderQuantity" type="text" inputmode="numeric" pattern="[0-9]*" required maxlength="6" placeholder="e.g., 10" aria-describedby="orderQuantityErr" class="w-full pl-3.5 pr-20 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 transition-colors" />
+            <span id="orderQtyUnit" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold uppercase tracking-wider text-forest-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Units</span>
+          </div>
+          <p id="orderQuantityErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
         <div>
-          <label for="orderAddress" class="block text-xs font-semibold text-forest-950 mb-1">Full Delivery Address <span class="text-red-600">*</span></label>
-          <textarea id="orderAddress" rows="3" required placeholder="Street, Village/City, State, PIN Code" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 resize-none"></textarea>
+          <div class="flex items-center justify-between mb-1">
+            <label for="orderAddress" class="block text-xs font-semibold text-forest-950">Full Delivery Address <span class="text-red-600">*</span></label>
+            <span id="orderAddressCount" class="text-[10px] font-medium text-stone-500">0 / 300</span>
+          </div>
+          <textarea id="orderAddress" rows="3" required minlength="10" maxlength="300" autocomplete="street-address" placeholder="Street, Village/City, State, PIN Code" aria-describedby="orderAddressErr" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 resize-none transition-colors"></textarea>
+          <p id="orderAddressErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
-        <p id="orderFormError" class="hidden text-xs font-semibold text-red-600"></p>
+        <p id="orderFormError" role="alert" class="hidden text-xs font-semibold text-red-600"></p>
         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Send Order on WhatsApp</span>
@@ -4022,21 +4052,28 @@
         </div>
         <div>
           <label for="inqFullName" class="block text-xs font-semibold text-forest-950 mb-1">Full Name <span class="text-red-600">*</span></label>
-          <input id="inqFullName" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          <input id="inqFullName" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name" aria-describedby="inqFullNameErr" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 transition-colors" />
+          <p id="inqFullNameErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
         <div>
           <label for="inqCompany" class="block text-xs font-semibold text-forest-950 mb-1">Company / Organization</label>
-          <input id="inqCompany" type="text" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          <input id="inqCompany" type="text" minlength="2" maxlength="100" autocomplete="organization" placeholder="Optional" aria-describedby="inqCompanyErr" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 transition-colors" />
+          <p id="inqCompanyErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
         <div>
           <label for="inqCity" class="block text-xs font-semibold text-forest-950 mb-1">City / Country <span class="text-red-600">*</span></label>
-          <input id="inqCity" type="text" required placeholder="e.g., Rajkot, India" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          <input id="inqCity" type="text" required minlength="2" maxlength="100" autocomplete="address-level2" placeholder="e.g., Rajkot, India" aria-describedby="inqCityErr" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 transition-colors" />
+          <p id="inqCityErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
         <div>
-          <label for="inqMessage" class="block text-xs font-semibold text-forest-950 mb-1">Requirement / Message <span class="text-red-600">*</span></label>
-          <textarea id="inqMessage" rows="3" required placeholder="e.g., Dealership, Bulk Pricing, Custom Packaging, Export" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 resize-none"></textarea>
+          <div class="flex items-center justify-between mb-1">
+            <label for="inqMessage" class="block text-xs font-semibold text-forest-950">Requirement / Message <span class="text-red-600">*</span></label>
+            <span id="inqMessageCount" class="text-[10px] font-medium text-stone-500">0 / 600</span>
+          </div>
+          <textarea id="inqMessage" rows="3" required minlength="10" maxlength="600" placeholder="e.g., Dealership, Bulk Pricing, Custom Packaging, Export" aria-describedby="inqMessageErr" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster text-forest-950 placeholder-stone-400 text-sm border border-stone-300 focus:outline-none focus:ring-2 focus:ring-forest-700 resize-none transition-colors"></textarea>
+          <p id="inqMessageErr" role="alert" class="hidden mt-1 text-[11px] font-medium text-red-600"></p>
         </div>
-        <p id="inqFormError" class="hidden text-xs font-semibold text-red-600"></p>
+        <p id="inqFormError" role="alert" class="hidden text-xs font-semibold text-red-600"></p>
         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Send Inquiry on WhatsApp</span>
@@ -5221,21 +5258,48 @@
       }
     }
 
-    function navigateTo(pageId, skipScroll = false) {
-      const target = document.getElementById(`page-${pageId}`) || document.getElementById('page-home');
-      navClickTargetId = pageId;
-      // Keep scroll-spy strictly locked for the entire duration of the smooth scroll (never unlocks early mid-flight)
-      navClickLockUntil = Date.now() + 4000;
-      if (navScrollIdleTimer) clearTimeout(navScrollIdleTimer);
-      navScrollIdleTimer = setTimeout(releaseNavClickLock, 1200);
-      setActiveNavHighlight(pageId, false, true);
-      if (!skipScroll && target) {
-        if (pageId === 'home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+    const ROUTE_MAP = {
+      home: '/',
+      science: '/science/',
+      products: '/solutions/',
+      validation: '/field-results/',
+      export: '/about/',
+      contact: '/contact/'
+    };
+    const PRODUCT_SLUGS = {
+      'bio-power': 'geonex-soil-power',
+      'bio-booster': 'geonex-bio-booster',
+      'grow-gold': 'geonex-grow-gold',
+      'bio-potash-bag': 'geonex-bio-potash-granules',
+      'bio-potash-liq': 'geonex-bio-potash-liquid',
+      'mycorrhiza': 'geonex-mycorrhiza',
+      'growth-promotor': 'geonex-growth-promoter',
+      'hg-stage-1': 'home-grow-stage-1',
+      'hg-stage-2': 'home-grow-stage-2',
+      'hg-stage-3': 'home-grow-stage-3'
+    };
+    const STANDALONE_ROUTE = (document.body && document.body.dataset.pageRoute) || '';
+
+    function navigateTo(pageId, skipScroll = false, evt = null) {
+      if (evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey || evt.button === 1)) {
+        return;
       }
+      const routeUrl = ROUTE_MAP[pageId] || '/';
+      const isCurrentStandalone = STANDALONE_ROUTE && STANDALONE_ROUTE === pageId;
+      const isHomeOnHome = !STANDALONE_ROUTE && pageId === 'home';
+
+      // Staying on the same page -> smooth scroll back to top (no unnecessary reload)
+      if (isCurrentStandalone || isHomeOnHome) {
+        if (evt) evt.preventDefault();
+        setActiveNavHighlight(pageId, false, true);
+        if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Clicking another menu item -> glide pill immediately and navigate to dedicated URL
+      if (evt) evt.preventDefault();
+      setActiveNavHighlight(pageId, false, true);
+      setTimeout(() => { window.location.href = routeUrl; }, 120);
     }
 
     // Native scrollend + scroll-idle release: unlocks ONLY once smooth scrolling has completely stopped
@@ -5370,11 +5434,15 @@
     }
 
     function initScrollSpy() {
+      initNavHoverPill();
+      if (STANDALONE_ROUTE) {
+        setActiveNavHighlight(STANDALONE_ROUTE, true, true);
+        return;
+      }
       liquidSections = navOrder
         .map(id => ({ id, el: document.getElementById(`page-${id}`) }))
         .filter(item => item.el);
 
-      initNavHoverPill();
       window.addEventListener('scroll', () => updateLiquidNavFromScroll(false), { passive: true });
       setActiveNavHighlight('home', true, true);
       setTimeout(() => updateLiquidNavFromScroll(true), 180);
@@ -5437,18 +5505,23 @@
     }
 
     function setHeroSlide(idx) {
+      const eyebrowEl = document.getElementById('heroEyebrow');
+      const titleEl = document.getElementById('heroTitle');
+      const subEl = document.getElementById('heroSubtitle');
+      if (!eyebrowEl || !titleEl || !subEl) return;
       currentSlide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
       document.querySelectorAll('.hero-slide').forEach((s, i) => {
         s.classList.toggle('active-slide', i === currentSlide);
         s.classList.toggle('inactive-slide', i !== currentSlide);
       });
       const data = HERO_SLIDES[currentSlide];
-      document.getElementById('heroEyebrow').textContent = data.eyebrow;
-      document.getElementById('heroTitle').innerHTML = data.title;
-      document.getElementById('heroSubtitle').textContent = data.subtitle;
+      eyebrowEl.textContent = data.eyebrow;
+      titleEl.innerHTML = data.title;
+      subEl.textContent = data.subtitle;
     }
 
     function startHeroAutoplay() {
+      if (!document.getElementById('heroTitle')) return;
       if (slideTimer) clearInterval(slideTimer);
       slideTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6500);
     }
@@ -5619,7 +5692,13 @@
         if (!prod) return;
         btn.addEventListener('mouseenter', () => spotlightProduct(prod, btn));
         btn.addEventListener('focus', () => spotlightProduct(prod, btn));
-        btn.addEventListener('click', () => openProductModal(prod.id));
+        btn.addEventListener('click', () => {
+          if (STANDALONE_ROUTE === 'products' && PRODUCT_SLUGS[prod.id]) {
+            window.location.href = `/products/${PRODUCT_SLUGS[prod.id]}/`;
+          } else {
+            openProductModal(prod.id);
+          }
+        });
       });
       shelf.addEventListener('mouseleave', clearSpotlight);
     }
@@ -5659,6 +5738,10 @@
       const mainStage = document.getElementById('modalMainStage');
 
       document.getElementById('modalCategoryBadge').textContent = p.badge;
+      const fullPageLink = document.getElementById('modalFullPageLink');
+      if (fullPageLink && PRODUCT_SLUGS[p.id]) {
+        fullPageLink.href = `/products/${PRODUCT_SLUGS[p.id]}/`;
+      }
       document.getElementById('modalDivisionTag').textContent = isHomeGrow
         ? `Home Grow™ Urban Series • ${p.stage || 'Living Soil Kit'}`
         : 'Geonex™ Commercial Agriculture Series';
@@ -5887,6 +5970,7 @@
     };
 
     function renderStateDossier(stateKey, scrollToCard = false) {
+      if (!document.getElementById('selectedStateTitle') || !document.getElementById('stateCropsGrid')) return;
       activeStateKey = stateKey;
 
       const rail = document.getElementById('mobileStateRail');
@@ -6009,7 +6093,10 @@
       if (window.lucide) lucide.createIcons();
 
       document.querySelectorAll('[data-nav]').forEach(btn => {
-        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+        btn.addEventListener('click', (e) => navigateTo(btn.dataset.nav, false, e));
+      });
+      document.querySelectorAll('[data-scroll-top]').forEach(btn => {
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       });
 
       document.getElementById('floatingContactBtn').addEventListener('click', () => openContactDrawer());
@@ -6038,6 +6125,7 @@
       // Start 4-Action Bio-Activation animation only once the visitor reaches #homeBioEngineSection
       (function initBioSimOnScroll() {
         const bioSec = document.getElementById('homeBioEngineSection');
+        if (!bioSec) return;
         let bioStarted = false;
         function launchBioSim() {
           if (bioStarted) return;
@@ -6079,18 +6167,188 @@
       // Product Order Now & Inquire About Product WhatsApp Modals
       const orderModal = document.getElementById('orderProductModal');
       const orderForm = document.getElementById('orderProductForm');
+      // Shared Form Validation Helpers (Real-Time Sanitization + Accessible Per-Field Errors)
+      function getPackUnit(packStr) {
+        const s = (packStr || '').toLowerCase();
+        if (s.includes('bag')) return 'Bags';
+        if (s.includes('bottle')) return 'Bottles';
+        if (s.includes('pouch')) return 'Pouches';
+        return 'Units';
+      }
+      function countLetters(v) {
+        const m = v.match(/\p{L}/gu);
+        return m ? m.length : 0;
+      }
+      function sanitizeName(v) {
+        return v.replace(/[^\p{L}\p{M} .'-]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ');
+      }
+      function sanitizeDigits(v) {
+        return v.replace(/\D/g, '').slice(0, 6);
+      }
+      function validateNameField(raw, label) {
+        const v = raw.trim();
+        if (!v) return `${label} is required.`;
+        if (!/^[\p{L}\p{M} .'-]+$/u.test(v)) return `${label} can only contain letters, spaces, dots, hyphens, or apostrophes.`;
+        if (v.length < 2 || countLetters(v) < 2) return `Please enter a valid ${label.toLowerCase()} (at least 2 letters).`;
+        if (v.length > 80) return `${label} must be 80 characters or fewer.`;
+        return '';
+      }
+      function validateCompanyField(raw) {
+        const v = raw.trim();
+        if (!v) return '';
+        if (v.length < 2) return 'Company name must be at least 2 characters.';
+        if (v.length > 100) return 'Company name must be 100 characters or fewer.';
+        if (!/^[\p{L}\p{M}\p{N} &.,'()/\-]+$/u.test(v)) return 'Please remove unsupported special characters from the company name.';
+        return '';
+      }
+      function validateLocationField(raw, label, maxLen) {
+        const v = raw.trim();
+        if (!v) return `${label} is required.`;
+        if (v.length < 2 || countLetters(v) < 2) return `Please enter a valid ${label.toLowerCase()} (letters required).`;
+        if (v.length > maxLen) return `${label} must be ${maxLen} characters or fewer.`;
+        if (!/^[\p{L}\p{M}\p{N} .,'()/\-]+$/u.test(v)) return `Please use valid letters, numbers, commas, or hyphens for ${label.toLowerCase()}.`;
+        return '';
+      }
+      function validateQuantityField(raw) {
+        const v = raw.trim();
+        if (!v) return 'Quantity is required (numbers only).';
+        if (!/^\d+$/.test(v)) return 'Enter whole numbers only (e.g., 10).';
+        const n = parseInt(v, 10);
+        if (isNaN(n) || n < 1) return 'Quantity must be at least 1.';
+        if (n > 100000) return 'Maximum quantity per order is 100,000. Contact us for larger bulk orders.';
+        return '';
+      }
+      function validateAddressField(raw) {
+        const v = raw.trim();
+        if (!v) return 'Full delivery address is required.';
+        if (v.length < 10 || countLetters(v) < 4) return 'Please enter a complete delivery address (at least 10 characters with street/city).';
+        if (v.length > 300) return 'Address must be 300 characters or fewer.';
+        return '';
+      }
+      function validateMessageField(raw, label) {
+        const v = raw.trim();
+        if (!v) return `${label} is required.`;
+        if (v.length < 10 || countLetters(v) < 3) return `Please enter a brief ${label.toLowerCase()} (at least 10 characters).`;
+        if (v.length > 600) return `${label} must be 600 characters or fewer.`;
+        return '';
+      }
+      function setFieldValidationState(input, errEl, message, isDark) {
+        if (!input || !errEl) return;
+        const hasErr = Boolean(message);
+        input.setAttribute('aria-invalid', hasErr ? 'true' : 'false');
+        if (isDark) {
+          input.classList.toggle('border-amber-400', hasErr);
+          input.classList.toggle('ring-2', hasErr);
+          input.classList.toggle('ring-amber-400/50', hasErr);
+          input.classList.toggle('border-transparent', !hasErr);
+        } else {
+          input.classList.toggle('border-red-500', hasErr);
+          input.classList.toggle('ring-2', hasErr);
+          input.classList.toggle('ring-red-200', hasErr);
+          input.classList.toggle('border-stone-300', !hasErr);
+        }
+        errEl.textContent = message;
+        errEl.classList.toggle('hidden', !hasErr);
+      }
+      function setupValidatedForm(fields, summaryErrEl, isDark) {
+        fields.forEach(f => {
+          const input = document.getElementById(f.id);
+          const errEl = document.getElementById(f.errId);
+          const countEl = f.countId ? document.getElementById(f.countId) : null;
+          if (!input) return;
+          const updateCount = () => {
+            if (countEl && f.max) countEl.textContent = `${input.value.length} / ${f.max}`;
+          };
+          input.addEventListener('input', () => {
+            if (f.sanitize) {
+              const cleaned = f.sanitize(input.value);
+              if (cleaned !== input.value) {
+                const pos = Math.max(0, (input.selectionStart || cleaned.length) - (input.value.length - cleaned.length));
+                input.value = cleaned;
+                try { input.setSelectionRange(pos, pos); } catch (_) {}
+              }
+            }
+            updateCount();
+            if (input.getAttribute('aria-invalid') === 'true') {
+              const msg = f.validate(input.value);
+              setFieldValidationState(input, errEl, msg, isDark);
+              if (summaryErrEl && !fields.some(x => {
+                const el = document.getElementById(x.id);
+                return el && el.getAttribute('aria-invalid') === 'true';
+              })) {
+                summaryErrEl.textContent = '';
+                summaryErrEl.classList.add('hidden');
+              }
+            }
+          });
+          input.addEventListener('blur', () => {
+            if (input.value.trim() !== '' || input.getAttribute('aria-invalid') === 'true') {
+              setFieldValidationState(input, errEl, f.validate(input.value), isDark);
+            }
+          });
+          updateCount();
+        });
+        return {
+          validateAll() {
+            let firstInvalid = null;
+            fields.forEach(f => {
+              const input = document.getElementById(f.id);
+              const errEl = document.getElementById(f.errId);
+              if (!input) return;
+              const msg = f.validate(input.value);
+              setFieldValidationState(input, errEl, msg, isDark);
+              if (msg && !firstInvalid) firstInvalid = input;
+            });
+            if (firstInvalid) {
+              if (summaryErrEl) {
+                summaryErrEl.textContent = 'Please fix the highlighted fields above before continuing.';
+                summaryErrEl.classList.remove('hidden');
+              }
+              firstInvalid.focus();
+              return false;
+            }
+            if (summaryErrEl) {
+              summaryErrEl.textContent = '';
+              summaryErrEl.classList.add('hidden');
+            }
+            return true;
+          },
+          resetState() {
+            fields.forEach(f => {
+              const input = document.getElementById(f.id);
+              const errEl = document.getElementById(f.errId);
+              const countEl = f.countId ? document.getElementById(f.countId) : null;
+              setFieldValidationState(input, errEl, '', isDark);
+              if (countEl && f.max && input) countEl.textContent = `${input.value.length} / ${f.max}`;
+            });
+            if (summaryErrEl) {
+              summaryErrEl.textContent = '';
+              summaryErrEl.classList.add('hidden');
+            }
+          }
+        };
+      }
+
       const orderErr = document.getElementById('orderFormError');
+      const orderQtyUnit = document.getElementById('orderQtyUnit');
       const openOrderBtn = document.getElementById('openOrderModalBtn');
       const closeOrderBtn = document.getElementById('closeOrderModalBtn');
 
+      const orderValidator = setupValidatedForm([
+        { id: 'orderFullName', errId: 'orderFullNameErr', sanitize: sanitizeName, validate: (v) => validateNameField(v, 'Full name') },
+        { id: 'orderQuantity', errId: 'orderQuantityErr', sanitize: sanitizeDigits, validate: validateQuantityField },
+        { id: 'orderAddress', errId: 'orderAddressErr', countId: 'orderAddressCount', max: 300, validate: validateAddressField }
+      ], orderErr, false);
+
       function closeOrderModal() {
         if (orderModal) orderModal.classList.add('hidden');
-        if (orderErr) { orderErr.textContent = ''; orderErr.classList.add('hidden'); }
+        orderValidator.resetState();
       }
       if (openOrderBtn) openOrderBtn.addEventListener('click', () => {
         if (!activeModalProduct || !orderModal) return;
         document.getElementById('orderProductField').value = `${activeModalProduct.name} - ${activeModalProduct.pack}`;
-        if (orderErr) { orderErr.textContent = ''; orderErr.classList.add('hidden'); }
+        if (orderQtyUnit) orderQtyUnit.textContent = getPackUnit(activeModalProduct.pack);
+        orderValidator.resetState();
         orderModal.classList.remove('hidden');
         document.getElementById('orderFullName').focus();
       });
@@ -6098,21 +6356,17 @@
       if (orderModal) orderModal.addEventListener('click', (e) => { if (e.target === orderModal) closeOrderModal(); });
       if (orderForm) orderForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!orderValidator.validateAll()) return;
         const productText = (document.getElementById('orderProductField').value || '').trim();
         const fullName = (document.getElementById('orderFullName').value || '').trim();
-        const quantity = (document.getElementById('orderQuantity').value || '').trim();
+        const qtyNum = parseInt((document.getElementById('orderQuantity').value || '').trim(), 10);
+        const unitLabel = orderQtyUnit ? orderQtyUnit.textContent.trim() : 'Units';
         const address = (document.getElementById('orderAddress').value || '').trim();
-        if (!fullName || !quantity || !address) {
-          orderErr.textContent = 'Please fill in your full name, quantity, and delivery address.';
-          orderErr.classList.remove('hidden');
-          return;
-        }
-        orderErr.classList.add('hidden');
         const msg = [
           'New Product Order Inquiry - Rhizoma Advance Biotech',
           `Product: ${productText}`,
           `Name: ${fullName}`,
-          `Quantity: ${quantity}`,
+          `Quantity: ${qtyNum} ${unitLabel}`,
           `Delivery Address: ${address}`
         ].join('\n');
         window.open(`https://wa.me/919000381005?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -6127,14 +6381,21 @@
       const openInqBtn = document.getElementById('openInquireModalBtn');
       const closeInqBtn = document.getElementById('closeInquireModalBtn');
 
+      const inqValidator = setupValidatedForm([
+        { id: 'inqFullName', errId: 'inqFullNameErr', sanitize: sanitizeName, validate: (v) => validateNameField(v, 'Full name') },
+        { id: 'inqCompany', errId: 'inqCompanyErr', validate: validateCompanyField },
+        { id: 'inqCity', errId: 'inqCityErr', validate: (v) => validateLocationField(v, 'City / Country', 100) },
+        { id: 'inqMessage', errId: 'inqMessageErr', countId: 'inqMessageCount', max: 600, validate: (v) => validateMessageField(v, 'Requirement / Message') }
+      ], inqErr, false);
+
       function closeInquireModal() {
         if (inqModal) inqModal.classList.add('hidden');
-        if (inqErr) { inqErr.textContent = ''; inqErr.classList.add('hidden'); }
+        inqValidator.resetState();
       }
       if (openInqBtn) openInqBtn.addEventListener('click', () => {
         if (!activeModalProduct || !inqModal) return;
         document.getElementById('inqProductField').value = `${activeModalProduct.name} - ${activeModalProduct.pack}`;
-        if (inqErr) { inqErr.textContent = ''; inqErr.classList.add('hidden'); }
+        inqValidator.resetState();
         inqModal.classList.remove('hidden');
         document.getElementById('inqFullName').focus();
       });
@@ -6142,17 +6403,12 @@
       if (inqModal) inqModal.addEventListener('click', (e) => { if (e.target === inqModal) closeInquireModal(); });
       if (inqForm) inqForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!inqValidator.validateAll()) return;
         const productText = (document.getElementById('inqProductField').value || '').trim();
         const fullName = (document.getElementById('inqFullName').value || '').trim();
         const company = (document.getElementById('inqCompany').value || '').trim() || 'N/A';
         const city = (document.getElementById('inqCity').value || '').trim();
         const message = (document.getElementById('inqMessage').value || '').trim();
-        if (!fullName || !city || !message) {
-          inqErr.textContent = 'Please fill in your full name, city/country, and requirement.';
-          inqErr.classList.remove('hidden');
-          return;
-        }
-        inqErr.classList.add('hidden');
         const msg = [
           'Product Inquiry - Rhizoma Advance Biotech',
           `Product: ${productText}`,
@@ -6229,18 +6485,20 @@
 
       const contactWaForm = document.getElementById('contactWaForm');
       const cwFormError = document.getElementById('cwFormError');
+      const cwValidator = setupValidatedForm([
+        { id: 'cwFullName', errId: 'cwFullNameErr', sanitize: sanitizeName, validate: (v) => validateNameField(v, 'Full name') },
+        { id: 'cwCompany', errId: 'cwCompanyErr', validate: validateCompanyField },
+        { id: 'cwLocation', errId: 'cwLocationErr', validate: (v) => validateLocationField(v, 'City, State / Country', 120) },
+        { id: 'cwRequirement', errId: 'cwRequirementErr', countId: 'cwRequirementCount', max: 600, validate: (v) => validateMessageField(v, 'Requirement') }
+      ], cwFormError, true);
+
       if (contactWaForm) contactWaForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!cwValidator.validateAll()) return;
         const fullName = (document.getElementById('cwFullName').value || '').trim();
         const company = (document.getElementById('cwCompany').value || '').trim() || 'N/A';
         const location = (document.getElementById('cwLocation').value || '').trim();
         const req = (document.getElementById('cwRequirement').value || '').trim();
-        if (!fullName || !location || !req) {
-          cwFormError.textContent = 'Please complete your full name, location, and brief requirement.';
-          cwFormError.classList.remove('hidden');
-          return;
-        }
-        cwFormError.classList.add('hidden');
         const msg = [
           'New Business Inquiry - Rhizoma Advance Biotech',
           `Inquiry Type: ${selectedWaInquiryType}`,
@@ -6251,6 +6509,7 @@
         ].join('\n');
         window.open(`https://wa.me/919000381005?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         contactWaForm.reset();
+        cwValidator.resetState();
         showToast('Opening WhatsApp with your inquiry.');
       });
 
@@ -6309,7 +6568,7 @@
         if (scrolled !== lastHeaderScrolled) {
           lastHeaderScrolled = scrolled;
           headerPill.classList.toggle('pill-scrolled', scrolled);
-          if (siteHeader) siteHeader.classList.toggle('header-scrolled', scrolled);
+          if (siteHeader) siteHeader.classList.toggle('header-scrolled', scrolled || (document.body && document.body.dataset.headerPinned === 'true'));
           syncGlideDuringMorph(680);
         }
       }
