@@ -171,7 +171,7 @@ function buildSolutionsDirectoryHtml() {
           <span class="font-display text-[10px] font-bold uppercase tracking-[0.22em] text-champagne-400">Direct Product Pages</span>
           <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Browse All 10 Formulations</h3>
         </div>
-        <p class="text-xs text-white/65">Open any product for complete specs, dosage, visual guides, and direct WhatsApp ordering.</p>
+        <p class="text-xs text-white/65">Open any product for complete specs, dosage, visual guides, and direct ordering.</p>
       </div>
       <div class="space-y-6">
         <div>
@@ -209,9 +209,9 @@ const SECTION_PAGES = [
     key: 'science',
     dir: 'science',
     name: 'Our Science',
-    title: 'Our Science - US-Patented Resilient Microbial Technology | Rhizoma Advance Biotech',
-    description: 'Explore Rhizoma Advance Biotech’s US-patented agricultural science: 5 NCBI GenBank verified strains surviving 5°C–50°C, pH 4.5–9.0, high salinity, and pesticide compatibility.',
-    ogImage: `${SITE_URL}/assets/og_share_card.jpg?v=2`,
+    title: 'Our Science | Rhizoma Advance Biotech',
+    description: 'US-patented agricultural science: 5 NCBI GenBank verified strains surviving 5°C–50°C, pH 4.5–9.0, high salinity, and pesticide compatibility.',
+    ogImage: `${SITE_URL}/assets/og/science.jpg?v=1`,
     lightTop: true,
     topPad: 'pt-[68px] sm:pt-[76px]',
     bgClass: 'bg-alabaster'
@@ -220,9 +220,9 @@ const SECTION_PAGES = [
     key: 'products',
     dir: 'solutions',
     name: 'Solutions',
-    title: 'Agricultural Solutions - Geonex™ & Home Grow™ Portfolio | Rhizoma Advance Biotech',
-    description: 'Discover Geonex™ commercial organic & biological nutrition (7 formulations) and Home Grow™ 100% chemical-free 3-stage urban gardening kits from Rhizoma Advance Biotech.',
-    ogImage: `${SITE_URL}/assets/og_share_card.jpg?v=2`,
+    title: 'Geonex & Home Grow Solutions | Rhizoma Advance Biotech',
+    description: 'Explore 7 Geonex™ commercial organic and biological formulations plus 3 Home Grow™ chemical-free urban gardening stages from Rhizoma.',
+    ogImage: `${SITE_URL}/assets/og/solutions.jpg?v=1`,
     lightTop: false,
     topPad: 'pt-[68px] sm:pt-[78px]',
     bgClass: 'bg-forest-950'
@@ -231,9 +231,9 @@ const SECTION_PAGES = [
     key: 'validation',
     dir: 'field-results',
     name: 'Field Results',
-    title: 'Field Results Across 7 Indian States & 25+ Crops | Rhizoma Advance Biotech',
-    description: 'See documented multi-climate field results for cotton, potato, groundnut, apple, sugarcane, banana, and beetroot across Gujarat, Rajasthan, MP, Tamil Nadu, J&K, Maharashtra, and UP.',
-    ogImage: `${SITE_URL}/assets/og_share_card.jpg?v=2`,
+    title: 'Field Results Across 7 States | Rhizoma Advance Biotech',
+    description: 'Documented crop results across Gujarat, Rajasthan, MP, Tamil Nadu, J&K, Maharashtra, and UP in cotton, potato, apple, groundnut, and more.',
+    ogImage: `${SITE_URL}/assets/og/field-results.jpg?v=1`,
     lightTop: true,
     topPad: 'pt-[68px] sm:pt-[76px]',
     bgClass: 'bg-alabaster'
@@ -242,9 +242,9 @@ const SECTION_PAGES = [
     key: 'export',
     dir: 'about',
     name: 'About Us',
-    title: 'About Us - Leadership, Vision & Global Footprint | Rhizoma Advance Biotech',
-    description: 'Meet the founders and scientific leadership behind Rhizoma Advance Biotech in Junagadh, Gujarat, building resilient soil restoration technology for Indian and global agriculture.',
-    ogImage: `${SITE_URL}/assets/brand_film_poster.jpg`,
+    title: 'About Us | Rhizoma Advance Biotech',
+    description: 'Meet the leadership and R&D team in Junagadh, Gujarat building resilient soil restoration solutions for Indian and global agriculture.',
+    ogImage: `${SITE_URL}/assets/og/about.jpg?v=1`,
     lightTop: false,
     topPad: 'pt-[68px] sm:pt-[76px]',
     bgClass: 'bg-[#06130c]'
@@ -253,9 +253,9 @@ const SECTION_PAGES = [
     key: 'contact',
     dir: 'contact',
     name: 'Contact Us',
-    title: 'Contact Us - Business Inquiry, Dealership & Export | Rhizoma Advance Biotech',
-    description: 'Reach Rhizoma Advance Biotech for dealership inquiries, bulk supply, custom R&D, and export partnerships. Phone +91 90003 81005, email rhizomaadvancebiotech@gmail.com.',
-    ogImage: `${SITE_URL}/assets/og_share_card.jpg?v=2`,
+    title: 'Contact Us | Rhizoma Advance Biotech',
+    description: 'Contact Rhizoma Advance Biotech for dealership, bulk supply, custom R&D, and export inquiries. Call +91 90003 81005 or email us today.',
+    ogImage: `${SITE_URL}/assets/og/contact.jpg?v=1`,
     lightTop: true,
     topPad: 'pt-[68px] sm:pt-[76px]',
     bgClass: 'bg-alabaster'
@@ -269,7 +269,11 @@ const sitemapEntries = [
 // Generate the 5 dedicated section pages
 for (const page of SECTION_PAGES) {
   const canonicalUrl = `${SITE_URL}/${page.dir}/`;
-  let block = pageBlocks[page.key];
+  // Promote the primary section <h2> to a semantic <h1> on standalone pages (identical CSS/layout)
+  let block = pageBlocks[page.key].replace(
+    /<h2(\b[^>]*)>([\s\S]*?)<\/h2>/i,
+    '<h1$1>$2</h1>'
+  );
 
   // Add top clearance wrapper so the constant floating menu pill never crowds the top heading
   const extraBlock = page.key === 'products' ? buildSolutionsDirectoryHtml() : '';
@@ -390,7 +394,7 @@ for (const p of ALL_PRODUCTS) {
       ? 'Home Grow™ Chemical-Free Urban Plant Nutrition'
       : (p.badge || 'Geonex™ Agricultural Formulation');
 
-  const pageTitle = `${p.name} (${p.pack}) - ${p.solves} | Rhizoma Advance Biotech`;
+  const pageTitle = `${p.name} (${p.pack}) | Rhizoma Advance Biotech`;
   const pageDesc = p.shortDesc.length > 158 ? p.shortDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : p.shortDesc;
 
   const allMedia = [{ src: `/${p.image}`, label: 'Packshot' }, ...(p.gallery || []).map(g => ({ src: `/${g.src}`, label: g.label }))];
@@ -960,7 +964,7 @@ ${absolutizeAssets(cssAndFonts)}
           window.open('https://wa.me/919000381005?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
           orderForm.reset();
           closeOrder();
-          showToast('Opening WhatsApp with your order details.');
+          showToast('Opening your order request.');
         });
 
         // Inquire About Product modal
@@ -996,7 +1000,7 @@ ${absolutizeAssets(cssAndFonts)}
           window.open('https://wa.me/919000381005?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
           inqForm.reset();
           closeInq();
-          showToast('Opening WhatsApp with your product inquiry.');
+          showToast('Opening your product inquiry.');
         });
 
         // Escape closes open modals/lightbox
