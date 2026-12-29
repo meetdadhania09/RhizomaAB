@@ -187,6 +187,17 @@ function buildSolutionsDirectoryHtml() {
   </section>`;
 }
 
+function extractFaqBlock(html) {
+  const m = html.match(/<!-- Technical & Buyer FAQ Accordion[\s\S]*?(?=\s*<\/div>\s*<\/section>)/);
+  if (!m) return '';
+  return `
+  <section class="bg-alabaster text-forest-950 border-t border-stone-200 py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      ${m[0].replace('mt-10 lg:mt-14 pt-10 border-t border-stone-200/90', '')}
+    </div>
+  </section>`;
+}
+
 const ORG_JSONLD = {
   '@type': ['Organization', 'LocalBusiness'],
   '@id': `${SITE_URL}/#organization`,
@@ -276,10 +287,14 @@ for (const page of SECTION_PAGES) {
   );
 
   // Add top clearance wrapper so the constant floating menu pill never crowds the top heading
-  const extraBlock = page.key === 'products' ? buildSolutionsDirectoryHtml() : '';
+  const extraBlock = page.key === 'products' ? buildSolutionsDirectoryHtml() + extractFaqBlock(masterHtml) : '';
   const bodyHtml = `${beforePages}\n  <div class="${page.topPad} ${page.bgClass}">\n${block}\n${extraBlock}\n  </div>\n${afterPages}`;
 
   let out = bodyHtml;
+  // Keep FAQPage JSON-LD only on pages that actually render the visible FAQ (/, /science/, /solutions/)
+  if (page.key !== 'science' && page.key !== 'products') {
+    out = out.replace(/\s*<script id="faqJsonLd" type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
+  }
   // Set body route attribute & background
   out = out.replace(
     /<body([^>]*)>/,
@@ -361,7 +376,8 @@ const cssAndFonts = baseHead
   .replace(/<link rel="canonical"[\s\S]*?\/>/i, '')
   .replace(/<meta property="og:[\s\S]*?\/>/gi, '')
   .replace(/<meta name="twitter:[\s\S]*?\/>/gi, '')
-  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, '')
+  .replace(/<script id="faqJsonLd" type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
 
 function getShortDockName(name) {
   return name

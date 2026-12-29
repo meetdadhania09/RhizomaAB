@@ -1584,6 +1584,10 @@
       background: linear-gradient(180deg, transparent, rgba(169, 132, 48, 0.55), transparent);
     }
 
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary { list-style: none; }
+    .faq-item .faq-chevron { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
   </style>
 </head>
 <body class="antialiased pb-24 lg:pb-0" data-page-route="contact" data-header-pinned="true">
