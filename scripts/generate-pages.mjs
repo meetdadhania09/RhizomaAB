@@ -191,9 +191,9 @@ function extractFaqBlock(html) {
   const m = html.match(/<!-- Technical & Buyer FAQ Accordion[\s\S]*?(?=\s*<\/div>\s*<\/section>)/);
   if (!m) return '';
   return `
-  <section class="bg-alabaster text-forest-950 border-t border-stone-200 py-12 lg:py-16">
+  <section class="bg-alabaster text-forest-950 border-t border-stone-200 py-9 lg:py-11">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      ${m[0].replace('mt-10 lg:mt-14 pt-10 border-t border-stone-200/90', '')}
+      ${m[0].replace('mt-8 lg:mt-10 pt-8 border-t border-stone-200/90', '')}
     </div>
   </section>`;
 }
@@ -287,7 +287,7 @@ for (const page of SECTION_PAGES) {
   );
 
   // Add top clearance wrapper so the constant floating menu pill never crowds the top heading
-  const extraBlock = page.key === 'products' ? buildSolutionsDirectoryHtml() + extractFaqBlock(masterHtml) : '';
+  const extraBlock = page.key === 'products' ? extractFaqBlock(masterHtml) : '';
   const bodyHtml = `${beforePages}\n  <div class="${page.topPad} ${page.bgClass}">\n${block}\n${extraBlock}\n  </div>\n${afterPages}`;
 
   let out = bodyHtml;
@@ -418,9 +418,9 @@ for (const p of ALL_PRODUCTS) {
   const desktopDockHtml = siblings.map(s => {
     const sSlug = PRODUCT_SLUGS[s.id];
     const isAct = s.id === p.id;
-    return `<a href="/products/${sSlug}/" class="mdock-v-btn ${isAct ? 'is-active' : ''}" aria-label="${escHtml(s.name)}" ${isAct ? 'aria-current="page"' : ''}>
+    return `<a href="/products/${sSlug}/" class="mdock-v-btn ${isAct ? 'is-active' : ''}" aria-label="${escHtml(s.name)} (${escHtml(s.pack)})" ${isAct ? 'aria-current="page"' : ''}>
       <img loading="eager" decoding="async" src="/${s.image}" alt="${escHtml(s.name)}" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">${escHtml(getShortDockName(s.name))}</span>
+      <span class="mdock-tooltip">${escHtml(getShortDockName(s.name))}<span class="mdock-tip-pack">${escHtml(s.pack)}</span></span>
     </a>`;
   }).join('\n');
 
@@ -895,6 +895,32 @@ ${absolutizeAssets(cssAndFonts)}
         initHoverPill();
         positionActivePill(true);
         window.addEventListener('resize', () => positionActivePill(true));
+
+        // macOS-style floating vertical dock wave magnification on hover
+        const desktopDock = document.getElementById('modalDesktopDock');
+        if (desktopDock) {
+          const resetDock = () => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              b.style.transform = '';
+              b.style.zIndex = '';
+            });
+          };
+          desktopDock.addEventListener('mousemove', (e) => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              const r = b.getBoundingClientRect();
+              const centerY = r.top + r.height / 2;
+              const dist = Math.abs(e.clientY - centerY);
+              const sigma = 82;
+              const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
+              const scale = 1 + boost * 0.34;
+              const shiftX = boost * 8;
+              b.style.transform = 'translate3d(' + shiftX.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(3) + ')';
+              b.style.zIndex = boost > 0.35 ? '20' : '';
+            });
+          });
+          desktopDock.addEventListener('mouseleave', resetDock);
+          desktopDock.addEventListener('blur', resetDock, true);
+        }
 
         document.querySelectorAll('[data-scroll-top]').forEach(btn => {
           btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

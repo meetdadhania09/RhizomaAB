@@ -1698,17 +1698,17 @@
 
   <!-- Laptop Vertical Floating Mac-style Product Dock -->
   <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-2.5" aria-label="Switch product within series">
-    <a href="/products/home-grow-stage-1/" class="mdock-v-btn " aria-label="Home Grow Plant Food Granules" >
+    <a href="/products/home-grow-stage-1/" class="mdock-v-btn " aria-label="Home Grow Plant Food Granules (1 KG Pouch)" >
       <img loading="eager" decoding="async" src="/assets/homegrow_stage1_granules.webp" alt="Home Grow Plant Food Granules" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">HG Granules</span>
+      <span class="mdock-tooltip">HG Granules<span class="mdock-tip-pack">1 KG Pouch</span></span>
     </a>
-<a href="/products/home-grow-stage-2/" class="mdock-v-btn " aria-label="Home Grow Liquid Fertilizer" >
+<a href="/products/home-grow-stage-2/" class="mdock-v-btn " aria-label="Home Grow Liquid Fertilizer (250 ML Bottle)" >
       <img loading="eager" decoding="async" src="/assets/homegrow_stage2_liquid.webp" alt="Home Grow Liquid Fertilizer" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">HG Liquid Fertilizer</span>
+      <span class="mdock-tooltip">HG Liquid Fertilizer<span class="mdock-tip-pack">250 ML Bottle</span></span>
     </a>
-<a href="/products/home-grow-stage-3/" class="mdock-v-btn is-active" aria-label="Home Grow Plant Food Stimulant" aria-current="page">
+<a href="/products/home-grow-stage-3/" class="mdock-v-btn is-active" aria-label="Home Grow Plant Food Stimulant (250 ML Bottle)" aria-current="page">
       <img loading="eager" decoding="async" src="/assets/homegrow_stage3_stimulant.webp" alt="Home Grow Plant Food Stimulant" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">HG Stimulant</span>
+      <span class="mdock-tooltip">HG Stimulant<span class="mdock-tip-pack">250 ML Bottle</span></span>
     </a>
   </nav>
 
@@ -2304,6 +2304,32 @@
         initHoverPill();
         positionActivePill(true);
         window.addEventListener('resize', () => positionActivePill(true));
+
+        // macOS-style floating vertical dock wave magnification on hover
+        const desktopDock = document.getElementById('modalDesktopDock');
+        if (desktopDock) {
+          const resetDock = () => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              b.style.transform = '';
+              b.style.zIndex = '';
+            });
+          };
+          desktopDock.addEventListener('mousemove', (e) => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              const r = b.getBoundingClientRect();
+              const centerY = r.top + r.height / 2;
+              const dist = Math.abs(e.clientY - centerY);
+              const sigma = 82;
+              const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
+              const scale = 1 + boost * 0.34;
+              const shiftX = boost * 8;
+              b.style.transform = 'translate3d(' + shiftX.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(3) + ')';
+              b.style.zIndex = boost > 0.35 ? '20' : '';
+            });
+          });
+          desktopDock.addEventListener('mouseleave', resetDock);
+          desktopDock.addEventListener('blur', resetDock, true);
+        }
 
         document.querySelectorAll('[data-scroll-top]').forEach(btn => {
           btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

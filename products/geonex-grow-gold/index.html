@@ -1698,33 +1698,33 @@
 
   <!-- Laptop Vertical Floating Mac-style Product Dock -->
   <nav id="modalDesktopDock" class="hidden lg:flex flex-col items-center gap-2.5" aria-label="Switch product within series">
-    <a href="/products/geonex-soil-power/" class="mdock-v-btn " aria-label="Geonex Soil Power" >
+    <a href="/products/geonex-soil-power/" class="mdock-v-btn " aria-label="Geonex Soil Power (25 KG Bag)" >
       <img loading="eager" decoding="async" src="/assets/prod_bio_power.webp" alt="Geonex Soil Power" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Soil Power</span>
+      <span class="mdock-tooltip">Soil Power<span class="mdock-tip-pack">25 KG Bag</span></span>
     </a>
-<a href="/products/geonex-bio-booster/" class="mdock-v-btn " aria-label="Geonex Bio Booster" >
+<a href="/products/geonex-bio-booster/" class="mdock-v-btn " aria-label="Geonex Bio Booster (1 LTR Bottle)" >
       <img loading="eager" decoding="async" src="/assets/prod_bio_booster.webp" alt="Geonex Bio Booster" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Bio Booster</span>
+      <span class="mdock-tooltip">Bio Booster<span class="mdock-tip-pack">1 LTR Bottle</span></span>
     </a>
-<a href="/products/geonex-grow-gold/" class="mdock-v-btn is-active" aria-label="Geonex Grow Gold" aria-current="page">
+<a href="/products/geonex-grow-gold/" class="mdock-v-btn is-active" aria-label="Geonex Grow Gold (1 LTR Bottle)" aria-current="page">
       <img loading="eager" decoding="async" src="/assets/prod_grow_gold.webp" alt="Geonex Grow Gold" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Grow Gold</span>
+      <span class="mdock-tooltip">Grow Gold<span class="mdock-tip-pack">1 LTR Bottle</span></span>
     </a>
-<a href="/products/geonex-bio-potash-granules/" class="mdock-v-btn " aria-label="Geonex Bio Potash (PMB)" >
+<a href="/products/geonex-bio-potash-granules/" class="mdock-v-btn " aria-label="Geonex Bio Potash (PMB) (25 KG Bag)" >
       <img loading="eager" decoding="async" src="/assets/prod_bio_potash_bag.webp" alt="Geonex Bio Potash (PMB)" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Bio Potash</span>
+      <span class="mdock-tooltip">Bio Potash<span class="mdock-tip-pack">25 KG Bag</span></span>
     </a>
-<a href="/products/geonex-bio-potash-liquid/" class="mdock-v-btn " aria-label="Geonex Bio Potash Liquid" >
+<a href="/products/geonex-bio-potash-liquid/" class="mdock-v-btn " aria-label="Geonex Bio Potash Liquid (1 LTR Bottle)" >
       <img loading="eager" decoding="async" src="/assets/prod_bio_potash_liq.webp" alt="Geonex Bio Potash Liquid" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Bio Potash Liquid</span>
+      <span class="mdock-tooltip">Bio Potash Liquid<span class="mdock-tip-pack">1 LTR Bottle</span></span>
     </a>
-<a href="/products/geonex-mycorrhiza/" class="mdock-v-btn " aria-label="Geonex Mycorrhiza" >
+<a href="/products/geonex-mycorrhiza/" class="mdock-v-btn " aria-label="Geonex Mycorrhiza (1 KG Pouch)" >
       <img loading="eager" decoding="async" src="/assets/prod_mycorrhiza.webp" alt="Geonex Mycorrhiza" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Mycorrhiza</span>
+      <span class="mdock-tooltip">Mycorrhiza<span class="mdock-tip-pack">1 KG Pouch</span></span>
     </a>
-<a href="/products/geonex-growth-promoter/" class="mdock-v-btn " aria-label="Geonex Growth Promoter" >
+<a href="/products/geonex-growth-promoter/" class="mdock-v-btn " aria-label="Geonex Growth Promoter (500 ML Bottle)" >
       <img loading="eager" decoding="async" src="/assets/prod_growth_promotor.webp" alt="Geonex Growth Promoter" class="w-full h-full object-contain pointer-events-none select-none" />
-      <span class="mdock-tooltip">Growth Promoter</span>
+      <span class="mdock-tooltip">Growth Promoter<span class="mdock-tip-pack">500 ML Bottle</span></span>
     </a>
   </nav>
 
@@ -2377,6 +2377,32 @@
         initHoverPill();
         positionActivePill(true);
         window.addEventListener('resize', () => positionActivePill(true));
+
+        // macOS-style floating vertical dock wave magnification on hover
+        const desktopDock = document.getElementById('modalDesktopDock');
+        if (desktopDock) {
+          const resetDock = () => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              b.style.transform = '';
+              b.style.zIndex = '';
+            });
+          };
+          desktopDock.addEventListener('mousemove', (e) => {
+            desktopDock.querySelectorAll('.mdock-v-btn').forEach(b => {
+              const r = b.getBoundingClientRect();
+              const centerY = r.top + r.height / 2;
+              const dist = Math.abs(e.clientY - centerY);
+              const sigma = 82;
+              const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
+              const scale = 1 + boost * 0.34;
+              const shiftX = boost * 8;
+              b.style.transform = 'translate3d(' + shiftX.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(3) + ')';
+              b.style.zIndex = boost > 0.35 ? '20' : '';
+            });
+          });
+          desktopDock.addEventListener('mouseleave', resetDock);
+          desktopDock.addEventListener('blur', resetDock, true);
+        }
 
         document.querySelectorAll('[data-scroll-top]').forEach(btn => {
           btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
